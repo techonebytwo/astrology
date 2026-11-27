@@ -1,0 +1,158 @@
+{
+ "note": "Original text written for Jathagam. reviewed=false until a human Tamil editor approves it.",
+ "planets": {
+  "sun": {
+   "houses": [
+    "A strong sense of self and natural authority; health and vitality are good when you stay active.",
+    "Earnings can come through government or senior people; speak firmly but kindly at home.",
+    "Courage and initiative are strong; good relations with siblings need patience.",
+    "Pride in home and family property; give time to your mother's comfort.",
+    "A creative, intelligent mind; success in studies and leadership roles is indicated.",
+    "Strong will to overcome rivals and illness; service-oriented work suits you.",
+    "A confident partner is attracted to you; mutual respect keeps the marriage balanced.",
+    "Interest in research and hidden subjects; take care of eyes and heart health.",
+    "Respect for father, teachers and dharma; long journeys bring growth.",
+    "Excellent for career and status; recognition from authorities is likely.",
+    "Gains through influential friends and elder siblings; ambitions are fulfilled.",
+    "Expenses on charity or travel abroad; rest and spiritual practice restore energy."
+   ],
+   "reviewed": false
+  },
+  "moon": {
+   "houses": [
+    "A gentle, attractive personality with changing moods; you are popular and caring.",
+    "Sweet speech and family comforts; income can fluctuate but recovers.",
+    "An active, imaginative mind; short travels and writing are favoured.",
+    "Strong attachment to mother and home; peace of mind comes from a settled house.",
+    "Emotional intelligence and love of children; creative and devotional pursuits bring joy.",
+    "Sensitivity to stress and diet; caring work like nursing or service suits you.",
+    "An affectionate, attractive partner; emotional understanding is the key to marriage.",
+    "Deep emotions and intuition; practise calmness and care for your health.",
+    "Faith, pilgrimage and blessings from mother; your outlook is generous.",
+    "Public-facing work and popularity in career; changes in profession are possible.",
+    "Many friends and steady gains; wishes are fulfilled through good networks.",
+    "An inward, imaginative mind; sleep, meditation and foreign lands are significant."
+   ],
+   "reviewed": false
+  },
+  "mars": {
+   "houses": [
+    "Energetic, bold and competitive; channel the fire into sport or leadership.",
+    "Direct speech and drive to earn; soften words within the family.",
+    "Great courage and enterprise; siblings and colleagues respect your initiative.",
+    "Land, vehicles and property can come through effort; keep home life peaceful.",
+    "Sharp, technical intelligence; sports and engineering pursuits suit you.",
+    "Excellent for defeating rivals and clearing debts; strong immunity.",
+    "A dynamic partner; patience and cooperation keep the relationship smooth.",
+    "Interest in research and surgery-like precision; drive carefully and avoid haste.",
+    "Strong convictions and adventurous travel; respect elders' views.",
+    "Excellent for career in engineering, police, defence or management.",
+    "Gains through bold action and elder siblings; ambitions are achieved.",
+    "Expenses need control; energy is best used in service or work abroad."
+   ],
+   "reviewed": false
+  },
+  "mercury": {
+   "houses": [
+    "Quick wit, youthful looks and good communication skills.",
+    "Eloquent speech and skill with numbers; earnings through trade or teaching.",
+    "Talent in writing, media and short travels; good rapport with siblings.",
+    "Learned home environment; comforts through education.",
+    "Brilliant intellect; success in exams, puzzles and advisory roles.",
+    "Analytical skill to solve problems at work; watch nervous stress.",
+    "An intelligent, youthful partner; business partnerships favoured.",
+    "Interest in research, accounts and occult studies.",
+    "Higher learning and philosophy appeal to you; a good teacher or guide.",
+    "Career in communication, commerce, IT or accounts suits you.",
+    "Gains through clever ideas and a wide circle of contacts.",
+    "Imaginative thinking; work with foreign languages or behind the scenes."
+   ],
+   "reviewed": false
+  },
+  "jupiter": {
+   "houses": [
+    "Wisdom, optimism and a respected presence; a protective influence on life.",
+    "Truthful speech and growth of family wealth.",
+    "Good counsel from siblings; patient effort brings results.",
+    "A happy home, good education and comforts like vehicles.",
+    "Blessings of children, intelligence and devotion.",
+    "Victory over obstacles through ethics; take care with diet and weight.",
+    "A wise, cultured partner; marriage brings growth.",
+    "Long life and interest in spiritual research; inheritance is possible.",
+    "Fortune, faith and blessings of teachers and father.",
+    "Honourable career in teaching, law, finance or advisory roles.",
+    "Abundant gains and supportive friends; wishes are fulfilled.",
+    "Spending on good causes and spiritual growth; peace in solitude."
+   ],
+   "reviewed": false
+  },
+  "venus": {
+   "houses": [
+    "Charm, grace and a love of beauty; you are well liked.",
+    "Pleasant speech, good food and family wealth.",
+    "Artistic hobbies and affectionate siblings.",
+    "A beautiful home, vehicles and domestic happiness.",
+    "Romance, creativity and joy through children and the arts.",
+    "Harmony at work matters; moderation in pleasures keeps health good.",
+    "An attractive, loving spouse; strong focus on partnership.",
+    "Gains through spouse or inheritance; keep relationships transparent.",
+    "Fortune through arts and travel; a refined outlook.",
+    "Career in arts, fashion, hospitality or finance suits you.",
+    "Gains through friends, women and creative ventures.",
+    "Comforts of bed and travel; spending on luxuries needs balance."
+   ],
+   "reviewed": false
+  },
+  "saturn": {
+   "houses": [
+    "Serious, disciplined and hard-working; success comes with maturity.",
+    "Careful speech and slow but steady wealth building.",
+    "Endurance and courage; success through persistent effort.",
+    "Responsibilities at home; property comes later in life.",
+    "A practical, deep-thinking mind; patience with children is rewarded.",
+    "Excellent for overcoming enemies and steady service jobs.",
+    "A mature, responsible partner; marriage may come a little late.",
+    "Long life and endurance; care for joints and chronic health.",
+    "Traditional values; fortune builds slowly through duty.",
+    "Steady rise in career through discipline; positions of responsibility.",
+    "Lasting gains over time and reliable older friends.",
+    "Spending needs planning; solitude and service bring peace."
+   ],
+   "reviewed": false
+  },
+  "rahu": {
+   "houses": [
+    "An unconventional personality with strong ambitions.",
+    "Unusual sources of income; be mindful of speech and diet.",
+    "Bold, enterprising and good at technology and media.",
+    "Restlessness at home; property matters need careful checks.",
+    "Inventive thinking; speculation needs caution.",
+    "Strong for defeating competitors and solving disputes.",
+    "An unconventional partner or cross-cultural ties; honesty is key.",
+    "Interest in mysteries and research; avoid risky shortcuts.",
+    "Questioning traditions; distant travel opens new doors.",
+    "Rapid rise through modern fields, technology or foreign links.",
+    "Large gains and wide networks; choose friends wisely.",
+    "Foreign residence or spiritual searching; guard sleep and expenses."
+   ],
+   "reviewed": false
+  },
+  "ketu": {
+   "houses": [
+    "An intuitive, detached nature with spiritual depth.",
+    "Few words but meaningful ones; simple family life.",
+    "Silent courage and skill with fine, technical work.",
+    "Detachment from material comforts; inner peace matters more.",
+    "Insightful, mystical intelligence; interest in mantra and philosophy.",
+    "Good for overcoming hidden enemies and illnesses.",
+    "A spiritual or independent partner; understanding builds closeness.",
+    "Strong intuition and interest in occult research.",
+    "Spiritual inclination and pilgrimage; an independent faith.",
+    "Work done quietly and selflessly; recognition comes in unexpected ways.",
+    "Gains come without much attachment; select friendships.",
+    "A strong pull towards meditation and liberation."
+   ],
+   "reviewed": false
+  }
+ }
+}

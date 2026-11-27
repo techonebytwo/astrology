@@ -1,0 +1,115 @@
+{
+ "note": "Original text written for Jathagam. reviewed=false until a human Tamil editor approves it.",
+ "items": {
+  "gajakesari": {
+   "name": "Gajakesari Yogam",
+   "text": "Jupiter in a kendra (1st, 4th, 7th or 10th) from the Moon. Traditionally it brings wisdom, a good name and the support of respected people.",
+   "reviewed": false
+  },
+  "budhaditya": {
+   "name": "Budhaditya Yogam",
+   "text": "The Sun and Mercury together in one rasi. It is linked with sharp intelligence, good communication and success in studies and administration.",
+   "reviewed": false
+  },
+  "chandraMangala": {
+   "name": "Chandra-Mangala Yogam",
+   "text": "The Moon and Mars conjoined or facing each other. It gives drive and resourcefulness, especially in earning; balance is needed in temper.",
+   "reviewed": false
+  },
+  "ruchaka": {
+   "name": "Ruchaka Yogam",
+   "text": "One of the five Mahapurusha yogams: Mars strong in its own or exalted sign in a kendra from the Lagnam. It gives courage, vigour and leadership.",
+   "reviewed": false
+  },
+  "bhadra": {
+   "name": "Bhadra Yogam",
+   "text": "A Mahapurusha yogam formed by a strong Mercury in a kendra. It favours intellect, eloquence, trade and learning.",
+   "reviewed": false
+  },
+  "hamsa": {
+   "name": "Hamsa Yogam",
+   "text": "A Mahapurusha yogam formed by a strong Jupiter in a kendra. It is associated with virtue, wisdom, good counsel and respect.",
+   "reviewed": false
+  },
+  "malavya": {
+   "name": "Malavya Yogam",
+   "text": "A Mahapurusha yogam formed by a strong Venus in a kendra. It brings grace, artistic taste, comforts and happy relationships.",
+   "reviewed": false
+  },
+  "sasa": {
+   "name": "Sasa Yogam",
+   "text": "A Mahapurusha yogam formed by a strong Saturn in a kendra. It gives perseverance, organisational ability and authority earned through effort.",
+   "reviewed": false
+  },
+  "neechaBhanga": {
+   "name": "Neecha Bhanga Raja Yogam",
+   "text": "A debilitated planet whose weakness is cancelled by supporting placements. Traditionally, early struggles in that area turn into strength and rise.",
+   "reviewed": false
+  },
+  "kemadruma": {
+   "name": "Kemadruma Dosham",
+   "text": "No planet (other than the Sun and the nodes) beside or with the Moon. It can indicate periods of feeling unsupported; it is commonly cancelled by planets in kendras.",
+   "reviewed": false
+  },
+  "adhi": {
+   "name": "Adhi Yogam",
+   "text": "Natural benefics (Mercury, Jupiter, Venus) in the 6th, 7th and 8th from the Moon. It is linked with good position, comfort and victory over rivals.",
+   "reviewed": false
+  },
+  "sunapha": {
+   "name": "Sunapha Yogam",
+   "text": "A planet (other than the Sun and nodes) in the 2nd from the Moon. It supports self-earned wealth and a good reputation.",
+   "reviewed": false
+  },
+  "anapha": {
+   "name": "Anapha Yogam",
+   "text": "A planet (other than the Sun and nodes) in the 12th from the Moon. It is associated with good health, a pleasant personality and contentment.",
+   "reviewed": false
+  },
+  "durudhura": {
+   "name": "Durudhura Yogam",
+   "text": "Planets on both sides of the Moon (2nd and 12th). It combines the support of Sunapha and Anapha: comforts, generosity and helpful people around.",
+   "reviewed": false
+  },
+  "vipareethaRaja": {
+   "name": "Vipareetha Raja Yogam",
+   "text": "Lords of the 6th, 8th or 12th placed in these same houses. Traditionally, difficulties turn in your favour and adversaries weaken themselves.",
+   "reviewed": false
+  },
+  "sevvaiDosham": {
+   "name": "Sevvai Dosham",
+   "text": "Mars in the 2nd, 4th, 7th, 8th or 12th from the Lagnam, Moon or Venus. It is considered in marriage matching; many classical exceptions cancel it, and it is usually balanced by a similar placement in the partner's chart.",
+   "reviewed": false
+  },
+  "kalaSarpa": {
+   "name": "Kala Sarpa Dosham",
+   "text": "All seven planets lie on one side of the Rahu–Ketu axis. It is said to bring alternating highs and lows; many astrologers consider it mild when planets are strong.",
+   "reviewed": false
+  }
+ },
+ "reasons": {
+  "fromLagna": "From Lagnam",
+  "fromMoon": "From Moon",
+  "fromVenus": "From Venus",
+  "marsStrong": "Mars in own or exalted sign",
+  "jupiterAspect": "Jupiter conjoins or aspects Mars",
+  "moonConjunct": "Moon with Mars",
+  "lagnaKadagamSimmam": "Kadagam or Simmam Lagnam",
+  "houseSignException": "Sign-based exception",
+  "rahuToKetu": "Rahu to Ketu side",
+  "ketuToRahu": "Ketu to Rahu side",
+  "exalted": "Exalted",
+  "ownSign": "Own sign",
+  "conjunction": "Conjunction",
+  "mutualAspect": "Mutual aspect",
+  "debilitationLordInKendra": "Sign lord in kendra",
+  "exaltationLordInKendra": "Exaltation-sign lord in kendra",
+  "exaltedPlanetInKendra": "Planet exalted there in kendra",
+  "planetInKendra": "Planet in kendra (cancels)",
+  "full": "All three benefics",
+  "partial": "Two benefics",
+  "harsha": "Harsha (6th lord)",
+  "sarala": "Sarala (8th lord)",
+  "vimala": "Vimala (12th lord)"
+ }
+}

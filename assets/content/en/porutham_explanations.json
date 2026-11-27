@@ -1,0 +1,137 @@
+{
+ "note": "Original text written for Jathagam. reviewed=false until a human Tamil editor approves it.",
+ "kinds": {
+  "dinam": {
+   "name": "Dinam",
+   "about": "Health and day-to-day harmony.",
+   "reviewed": false,
+   "reasons": {
+    "goodCount": "Counting from the bride's star, the groom's star is {count}; this is favourable.",
+    "badCount": "Counting from the bride's star, the groom's star is {count}; this is not favourable."
+   }
+  },
+  "ganam": {
+   "name": "Ganam",
+   "about": "Temperament.",
+   "reviewed": false,
+   "reasons": {
+    "same": "Both belong to {bride} ganam — temperaments agree well.",
+    "devaManushya": "{bride} and {groom} ganams: moderately compatible.",
+    "rakshasa": "{bride} and {groom} ganams: traditionally not compatible."
+   }
+  },
+  "mahendram": {
+   "name": "Mahendram",
+   "about": "Prosperity and progeny.",
+   "reviewed": false,
+   "reasons": {
+    "goodCount": "The groom's star is {count} from the bride's — favourable for growth of family.",
+    "badCount": "The groom's star is {count} from the bride's; Mahendram is not present."
+   }
+  },
+  "streeDeergham": {
+   "name": "Stree Deergham",
+   "about": "Well-being of the bride.",
+   "reviewed": false,
+   "reasons": {
+    "good": "Distance of {count} stars — more than 13, which is good.",
+    "medium": "Distance of {count} stars — between 8 and 13, which is moderate.",
+    "bad": "Distance of only {count} stars — less than 8."
+   }
+  },
+  "yoni": {
+   "name": "Yoni",
+   "about": "Physical and intimate compatibility.",
+   "reviewed": false,
+   "reasons": {
+    "same": "Both have the {bride} yoni — very compatible.",
+    "enemy": "{bride} and {groom} are enemy yonis.",
+    "neutral": "{bride} and {groom} yonis are neither same nor enemies — moderate."
+   }
+  },
+  "rasi": {
+   "name": "Rasi",
+   "about": "Harmony and continuity of the family line.",
+   "reviewed": false,
+   "reasons": {
+    "best": "The groom's rasi is 7th from the bride's — the best placement.",
+    "same": "Both share the same rasi — acceptable when the stars differ.",
+    "good": "The groom's rasi is {count} from the bride's — good.",
+    "medium": "The groom's rasi is {count} from the bride's — moderate.",
+    "twoTwelve": "A 2/12 relationship between the rasis — traditionally avoided.",
+    "sixEight": "A 6/8 relationship between the rasis — traditionally avoided.",
+    "twoTwelveException": "A 2/12 relationship, but the rasi lords are the same or friends — the standard exception makes it tolerable.",
+    "sixEightException": "A 6/8 relationship, but the rasi lords are the same or friends — the standard exception makes it tolerable."
+   }
+  },
+  "rasiAthipathi": {
+   "name": "Rasi Athipathi",
+   "about": "Mutual understanding through the rasi lords.",
+   "reviewed": false,
+   "reasons": {
+    "sameLord": "Both rasis are ruled by {bride} — excellent.",
+    "friend": "{bride} and {groom} are friends — good.",
+    "neutral": "{bride} and {groom} are neutral to each other — moderate.",
+    "enemy": "{bride} and {groom} are enemies — not favourable."
+   }
+  },
+  "vasiyam": {
+   "name": "Vasiyam",
+   "about": "Mutual attraction and affection.",
+   "reviewed": false,
+   "reasons": {
+    "mutual": "The rasis are vasiyam to each other — strong mutual attraction.",
+    "oneWay": "One rasi is vasiyam to the other — good attraction.",
+    "none": "The rasis are not vasiyam to each other."
+   }
+  },
+  "rajju": {
+   "name": "Rajju",
+   "about": "Considered the most important — longevity of the marriage.",
+   "reviewed": false,
+   "reasons": {
+    "same": "Both stars are in {bride} rajju — Rajju does not match.",
+    "different": "{bride} and {groom} rajjus differ — Rajju matches."
+   }
+  },
+  "vedhai": {
+   "name": "Vedhai",
+   "about": "Freedom from mutual affliction.",
+   "reviewed": false,
+   "reasons": {
+    "vedhai": "The two stars obstruct each other (vedhai).",
+    "none": "No vedhai between the stars."
+   }
+  }
+ },
+ "terms": {
+  "gana": {
+   "deva": "Deva",
+   "manushya": "Manushya",
+   "rakshasa": "Rakshasa"
+  },
+  "yoni": {
+   "horse": "horse",
+   "elephant": "elephant",
+   "goat": "goat",
+   "serpent": "serpent",
+   "dog": "dog",
+   "cat": "cat",
+   "rat": "rat",
+   "cow": "cow",
+   "buffalo": "buffalo",
+   "tiger": "tiger",
+   "deer": "deer",
+   "monkey": "monkey",
+   "mongoose": "mongoose",
+   "lion": "lion"
+  },
+  "rajju": {
+   "paadha": "Paadha",
+   "thodai": "Thodai",
+   "udhara": "Udhara",
+   "kanta": "Kanta",
+   "siro": "Siro"
+  }
+ }
+}
