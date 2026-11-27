@@ -257,7 +257,8 @@ class PoruthamSummary extends StatelessWidget {
                           style: theme.textTheme.titleMedium,
                         ),
                       ),
-                      StatusBadge(item.status),
+                      const SizedBox(width: Space.xs),
+                      Flexible(child: StatusBadge(item.status)),
                     ],
                   ),
                   const SizedBox(height: 4),
@@ -315,7 +316,11 @@ class _SevvaiRow extends StatelessWidget {
           Expanded(
             child: Text(name, style: Theme.of(context).textTheme.titleSmall),
           ),
-          InfoChip(label: label, color: color),
+          const SizedBox(width: Space.xs),
+          Flexible(
+            flex: 2,
+            child: InfoChip(label: label, color: color),
+          ),
         ],
       ),
     );

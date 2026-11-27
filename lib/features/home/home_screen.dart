@@ -168,10 +168,12 @@ class _ProfilesCarousel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final profiles = ref.watch(profilesProvider);
-    return SizedBox(
-      height: 172,
-      child: profiles.when(
-        loading: () => ListView.separated(
+    // Grows with the user's text size so cards never clip (up to 1.3×).
+    final height = 112 + 56 * MediaQuery.textScalerOf(context).scale(1);
+    Widget strip(Widget list) => SizedBox(height: height, child: list);
+    return profiles.when(
+      loading: () => strip(
+        ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: Space.md),
           itemCount: 3,
@@ -179,19 +181,19 @@ class _ProfilesCarousel extends ConsumerWidget {
           itemBuilder: (_, _) =>
               const Shimmer(width: 168, height: 160, radius: Radii.card),
         ),
-        error: (e, _) =>
-            ErrorState(onRetry: () => ref.invalidate(profilesProvider)),
-        data: (list) {
-          if (list.isEmpty) {
-            return Center(
-              child: EmptyState(
-                icon: Icons.person_add_alt_1_outlined,
-                title: l.noProfilesTitle,
-                body: l.noProfilesBody,
-              ),
-            );
-          }
-          return ListView.separated(
+      ),
+      error: (e, _) =>
+          ErrorState(onRetry: () => ref.invalidate(profilesProvider)),
+      data: (list) {
+        if (list.isEmpty) {
+          return EmptyState(
+            icon: Icons.person_add_alt_1_outlined,
+            title: l.noProfilesTitle,
+            body: l.noProfilesBody,
+          );
+        }
+        return strip(
+          ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: Space.md),
             itemCount: list.length,
@@ -200,9 +202,9 @@ class _ProfilesCarousel extends ConsumerWidget {
               profile: list[i],
               onTap: () => context.push(Routes.jathagam(list[i].id)),
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }
