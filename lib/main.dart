@@ -33,12 +33,16 @@ Future<void> main() async {
 void _registerLicences() {
   LicenseRegistry.addLicense(() async* {
     yield const LicenseEntryWithLineBreaks(
+      ['Jathagam'],
+      'Jathagam is free software: you can redistribute it and/or modify it '
+      'under the terms of the GNU Affero General Public License version 3. '
+      'Complete source code: https://github.com/techonebytwo/astrology',
+    );
+    yield const LicenseEntryWithLineBreaks(
       ['Swiss Ephemeris'],
-      'Swiss Ephemeris, Copyright (C) 1997-2021 Astrodienst AG, Switzerland.\n'
+      'Swiss Ephemeris, Copyright (C) 1997-2021 Astrodienst AG, Switzerland. '
       'Used under the GNU Affero General Public License v3 (AGPL-3.0). '
-      'A closed-source distribution requires the Swiss Ephemeris Professional '
-      'License from Astrodienst AG. Ephemeris files sepl_18, semo_18, seas_18 '
-      'are bundled.',
+      'Ephemeris files sepl_18, semo_18, seas_18 are bundled.',
     );
     yield const LicenseEntryWithLineBreaks(
       ['GeoNames'],

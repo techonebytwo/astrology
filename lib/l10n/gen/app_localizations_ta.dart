@@ -757,7 +757,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get creditSwissEph =>
-      'Swiss Ephemeris © Astrodienst AG, Zürich — GNU AGPL v3 உரிமத்தின் கீழ் (அல்லது Astrodienst வணிக உரிமம்) பயன்படுத்தப்படுகிறது.';
+      'Swiss Ephemeris © Astrodienst AG, Zürich — GNU Affero General Public License v3 உரிமத்தின் கீழ் பயன்படுத்தப்படுகிறது.';
 
   @override
   String get creditGeoNames =>
@@ -766,6 +766,17 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get creditFonts =>
       'Noto Sans Tamil, Noto Serif Tamil, Inter எழுத்துருக்கள் — SIL Open Font License 1.1.';
+
+  @override
+  String get sourceCode => 'மூலக் குறியீடு';
+
+  @override
+  String sourceCodeBody(String url) {
+    return 'ஜாதகம் GNU AGPL v3 உரிமத்தின் கீழ் வெளியிடப்பட்ட கட்டற்ற மென்பொருள். இதன் முழு மூலக் குறியீட்டை $url இல் பெறலாம்';
+  }
+
+  @override
+  String get linkCopied => 'இணைப்பு நகலெடுக்கப்பட்டது';
 
   @override
   String get privacyBody =>

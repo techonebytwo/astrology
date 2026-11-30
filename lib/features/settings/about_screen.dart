@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jathagam/app/router.dart';
 import 'package:jathagam/core/design/colors.dart';
@@ -10,6 +11,9 @@ import 'package:jathagam/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// App version, injected by CI via --dart-define=APP_VERSION, else pubspec's.
+/// Public repository with the complete source (required by the AGPL).
+const String sourceCodeUrl = 'https://github.com/techonebytwo/astrology';
+
 const String appVersion = String.fromEnvironment(
   'APP_VERSION',
   defaultValue: '1.0.0',
@@ -54,6 +58,18 @@ class AboutScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: Space.md),
+          ListTile(
+            leading: const Icon(Icons.code),
+            title: Text(l.sourceCode),
+            subtitle: Text(l.sourceCodeBody(sourceCodeUrl)),
+            onTap: () async {
+              await Clipboard.setData(const ClipboardData(text: sourceCodeUrl));
+              if (context.mounted) {
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(l.linkCopied)));
+              }
+            },
+          ),
           ListTile(
             leading: const Icon(Icons.description_outlined),
             title: Text(l.licences),

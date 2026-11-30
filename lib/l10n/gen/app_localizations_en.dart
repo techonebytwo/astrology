@@ -753,7 +753,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creditSwissEph =>
-      'Swiss Ephemeris © Astrodienst AG, Zürich — used under the GNU AGPL v3 (or a commercial licence from Astrodienst).';
+      'Swiss Ephemeris © Astrodienst AG, Zürich — used under the GNU Affero General Public License v3.';
 
   @override
   String get creditGeoNames =>
@@ -762,6 +762,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get creditFonts =>
       'Noto Sans Tamil, Noto Serif Tamil and Inter fonts — SIL Open Font License 1.1.';
+
+  @override
+  String get sourceCode => 'Source code';
+
+  @override
+  String sourceCodeBody(String url) {
+    return 'Jathagam is free software under the GNU AGPL v3. You can get its complete source code at $url';
+  }
+
+  @override
+  String get linkCopied => 'Link copied';
 
   @override
   String get privacyBody =>

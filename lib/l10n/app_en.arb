@@ -18,7 +18,6 @@
   "errorBody": "Please try again. If it keeps happening, share the log from Settings → About.",
   "disclaimer": "Astrology is a traditional belief system; use it for guidance only.",
   "notReviewedNote": "This text is awaiting review by a Tamil editor.",
-
   "onbTitle1": "Your Jathagam, beautifully",
   "onbBody1": "Raasi and Navamsam charts, planets, dasa periods and yogams — calculated precisely with the Swiss Ephemeris.",
   "onbTitle2": "Porutham in a moment",
@@ -28,7 +27,6 @@
   "chooseLanguage": "Choose your language",
   "chooseCity": "Choose your city",
   "chooseCityBody": "Used for today's Panchangam — sunrise, Rahu Kalam and more. You can change it later.",
-
   "greetingMorning": "Good morning",
   "greetingAfternoon": "Good afternoon",
   "greetingEvening": "Good evening",
@@ -46,20 +44,71 @@
   "abhijit": "Abhijit",
   "nallaNeramNote": "Daytime periods free of Rahu Kalam, Yamagandam and Kuligai.",
   "untilTime": "until {time}",
-  "@untilTime": {"placeholders": {"time": {"type": "String"}}},
+  "@untilTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "rahuKalamIn": "Rahu Kalam starts in {duration}",
-  "@rahuKalamIn": {"placeholders": {"duration": {"type": "String"}}},
+  "@rahuKalamIn": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "rahuKalamNow": "Rahu Kalam now · ends in {duration}",
-  "@rahuKalamNow": {"placeholders": {"duration": {"type": "String"}}},
+  "@rahuKalamNow": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "rahuKalamOver": "Today's Rahu Kalam is over",
   "durationHm": "{h} h {m} min",
-  "@durationHm": {"placeholders": {"h": {"type": "int"}, "m": {"type": "int"}}},
+  "@durationHm": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
   "durationM": "{m} min",
-  "@durationM": {"placeholders": {"m": {"type": "int"}}},
+  "@durationM": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
   "tamilDate": "{month} {day}, {year}",
-  "@tamilDate": {"placeholders": {"month": {"type": "String"}, "day": {"type": "int"}, "year": {"type": "String"}}},
+  "@tamilDate": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
   "tamilYearLabel": "{name} year",
-  "@tamilYearLabel": {"placeholders": {"name": {"type": "String"}}},
+  "@tamilYearLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "myProfiles": "My profiles",
   "seeAll": "See all",
   "noProfilesTitle": "No profiles yet",
@@ -69,7 +118,6 @@
   "changeCity": "Change city",
   "panchangamError": "Couldn't calculate today's Panchangam.",
   "allProfiles": "All profiles",
-
   "stepNameGender": "Name",
   "stepDateTime": "Date & time",
   "stepPlace": "Place",
@@ -103,14 +151,19 @@
   "invalidTimeZone": "Choose a valid time zone",
   "placeRequired": "Please choose a place",
   "utcOffsetConfirm": "Local time is UTC{offset} on this date. Please confirm it is correct.",
-  "@utcOffsetConfirm": {"placeholders": {"offset": {"type": "String"}}},
+  "@utcOffsetConfirm": {
+    "placeholders": {
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
   "saveProfile": "Save & view Jathagam",
   "editProfile": "Edit profile",
   "newProfile": "New profile",
   "profileSaved": "Profile saved",
   "selectTimeZone": "Select time zone",
   "searchTimeZone": "Search time zones",
-
   "tabCharts": "Charts",
   "tabPlanets": "Planets",
   "tabDasa": "Dasa",
@@ -141,11 +194,41 @@
   "antharam": "Antharam",
   "runningNow": "Running now",
   "dasaBalance": "Balance at birth: {lord} dasa {years} y {months} m {days} d",
-  "@dasaBalance": {"placeholders": {"lord": {"type": "String"}, "years": {"type": "int"}, "months": {"type": "int"}, "days": {"type": "int"}}},
+  "@dasaBalance": {
+    "placeholders": {
+      "lord": {
+        "type": "String"
+      },
+      "years": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "periodRange": "{start} – {end}",
-  "@periodRange": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "@periodRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
   "dasaOf": "{lord} dasa",
-  "@dasaOf": {"placeholders": {"lord": {"type": "String"}}},
+  "@dasaOf": {
+    "placeholders": {
+      "lord": {
+        "type": "String"
+      }
+    }
+  },
   "noYogams": "No classical yogams from this list were found in the chart.",
   "yogamsSection": "Yogams",
   "doshamsSection": "Doshams",
@@ -153,7 +236,13 @@
   "cancelledLabel": "Cancelled (exception applies)",
   "presentLabel": "Present",
   "houseN": "House {n}",
-  "@houseN": {"placeholders": {"n": {"type": "int"}}},
+  "@houseN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "occupants": "Occupants",
   "noOccupants": "Empty",
   "bhavaMadhya": "Madhya",
@@ -164,28 +253,75 @@
   "nakshatraPalan": "By Nakshatra",
   "planetInHouse": "Planets in houses",
   "padamNote": "Padam {n}",
-  "@padamNote": {"placeholders": {"n": {"type": "int"}}},
+  "@padamNote": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "shareImage": "Share chart image",
   "exportPdf": "Export PDF",
   "deleteProfileTitle": "Delete this profile?",
   "deleteProfileBody": "{name} will be removed from this device. This cannot be undone.",
-  "@deleteProfileBody": {"placeholders": {"name": {"type": "String"}}},
+  "@deleteProfileBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "profileDeleted": "Profile deleted",
   "profileNotFound": "This profile no longer exists.",
   "calculating": "Calculating your Jathagam…",
   "ayanamsaValue": "Ayanamsa {value}",
-  "@ayanamsaValue": {"placeholders": {"value": {"type": "String"}}},
+  "@ayanamsaValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "utcLabel": "UTC{offset}",
-  "@utcLabel": {"placeholders": {"offset": {"type": "String"}}},
+  "@utcLabel": {
+    "placeholders": {
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
   "chartCellLabel": "{sign}: {planets}",
-  "@chartCellLabel": {"placeholders": {"sign": {"type": "String"}, "planets": {"type": "String"}}},
+  "@chartCellLabel": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      },
+      "planets": {
+        "type": "String"
+      }
+    }
+  },
   "chartCellEmpty": "{sign}: no planets",
-  "@chartCellEmpty": {"placeholders": {"sign": {"type": "String"}}},
+  "@chartCellEmpty": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
   "houseSheetTitle": "{sign} · house {n}",
-  "@houseSheetTitle": {"placeholders": {"sign": {"type": "String"}, "n": {"type": "int"}}},
+  "@houseSheetTitle": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "timeUnknownBanner": "Birth time unknown — Lagnam and houses are approximate.",
   "moreActions": "More actions",
-
   "chooseBride": "Bride",
   "chooseGroom": "Groom",
   "selectProfile": "Select a profile",
@@ -194,7 +330,13 @@
   "poruthamTitle": "Porutham",
   "poruthamResult": "Matching result",
   "scoreOutOf": "{score} / 10",
-  "@scoreOutOf": {"placeholders": {"score": {"type": "String"}}},
+  "@scoreOutOf": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
   "good": "Good",
   "medium": "Medium",
   "bad": "Not matching",
@@ -209,7 +351,6 @@
   "needTwoProfiles": "Choose both the bride and the groom.",
   "sameProfileError": "Choose two different profiles.",
   "sharePorutham": "Share result",
-
   "settings": "Settings",
   "language": "Language",
   "tamil": "தமிழ்",
@@ -237,11 +378,23 @@
   "importBackup": "Restore profiles",
   "importBackupBody": "Import a Jathagam JSON backup file.",
   "importedCount": "{count, plural, =0{No new profiles found} =1{1 profile restored} other{{count} profiles restored}}",
-  "@importedCount": {"placeholders": {"count": {"type": "int"}}},
+  "@importedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "importFailed": "That file is not a valid Jathagam backup.",
   "about": "About",
   "version": "Version {version}",
-  "@version": {"placeholders": {"version": {"type": "String"}}},
+  "@version": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "licences": "Licences",
   "privacyPolicy": "Privacy policy",
   "rateApp": "Rate the app",
@@ -252,9 +405,19 @@
   "noLogs": "The log is empty.",
   "aboutBody": "Jathagam calculates Tamil horoscopes fully offline. Planetary positions come from the Swiss Ephemeris.",
   "creditsTitle": "Credits",
-  "creditSwissEph": "Swiss Ephemeris © Astrodienst AG, Zürich — used under the GNU AGPL v3 (or a commercial licence from Astrodienst).",
+  "creditSwissEph": "Swiss Ephemeris © Astrodienst AG, Zürich — used under the GNU Affero General Public License v3.",
   "creditGeoNames": "City data © GeoNames (geonames.org), licensed under CC BY 4.0. Modified: filtered and re-indexed.",
   "creditFonts": "Noto Sans Tamil, Noto Serif Tamil and Inter fonts — SIL Open Font License 1.1.",
+  "sourceCode": "Source code",
+  "sourceCodeBody": "Jathagam is free software under the GNU AGPL v3. You can get its complete source code at {url}",
+  "@sourceCodeBody": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "linkCopied": "Link copied",
   "privacyBody": "Jathagam works entirely on your device.\n\n• No account, sign-up or login.\n• No analytics or tracking SDKs.\n• Profiles and settings are stored only in this app's private storage.\n• Backups are files that you create and share yourself.\n• The app needs no permissions.\n\nIf advertising is enabled in a build, Google Mobile Ads may process device identifiers after you give consent through the consent form; you can change this choice at any time in Settings.\n\nDeleting the app deletes all of its data.",
   "adsPrivacy": "Ad privacy choices",
   "logSaved": "Log ready to share",

@@ -1445,7 +1445,7 @@ abstract class AppLocalizations {
   /// No description provided for @creditSwissEph.
   ///
   /// In en, this message translates to:
-  /// **'Swiss Ephemeris © Astrodienst AG, Zürich — used under the GNU AGPL v3 (or a commercial licence from Astrodienst).'**
+  /// **'Swiss Ephemeris © Astrodienst AG, Zürich — used under the GNU Affero General Public License v3.'**
   String get creditSwissEph;
 
   /// No description provided for @creditGeoNames.
@@ -1459,6 +1459,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Noto Sans Tamil, Noto Serif Tamil and Inter fonts — SIL Open Font License 1.1.'**
   String get creditFonts;
+
+  /// No description provided for @sourceCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get sourceCode;
+
+  /// No description provided for @sourceCodeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Jathagam is free software under the GNU AGPL v3. You can get its complete source code at {url}'**
+  String sourceCodeBody(String url);
+
+  /// No description provided for @linkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get linkCopied;
 
   /// No description provided for @privacyBody.
   ///

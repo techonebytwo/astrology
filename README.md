@@ -207,14 +207,25 @@ lib/
   this is what keeps Tamil text correct; the trade-off is that PDF text is
   not selectable.
 
-## Licences — read before publishing
+## Licence
 
-* **Swiss Ephemeris** is dual-licensed by Astrodienst AG: **GNU AGPL v3** or
-  the paid **Swiss Ephemeris Professional License**. Distributing this app
-  under AGPL means publishing the complete source of the app under AGPL. A
-  **closed-source release requires buying the commercial licence** from
-  Astrodienst (<https://www.astro.com/swisseph/>). The `sweph` Dart package
-  follows the same model.
+Jathagam is free software, released under the **GNU Affero General Public
+License v3** (see [`LICENSE`](LICENSE)). This follows from the **Swiss
+Ephemeris**, which Astrodienst AG licenses under the AGPL v3 (the
+alternative is its paid Professional License, which this project does not
+use). The `sweph` Dart package follows the same model.
+
+What the AGPL asks of anyone who distributes the app (including through
+the Play Store / App Store):
+
+* Keep the source public and keep the `LICENSE` file and copyright notices.
+* Give users the "Corresponding Source": the app's About screen links to
+  this repository (`sourceCodeUrl` in
+  `lib/features/settings/about_screen.dart`) — update it if you fork.
+* Release modifications under the AGPL v3 as well.
+
+Other bundled material:
+
 * GeoNames data: CC BY 4.0 (attribution in About / Licences).
 * Fonts: Noto Sans Tamil, Noto Serif Tamil, Inter — SIL OFL 1.1
   (`assets/fonts/OFL-*.txt`).
@@ -225,6 +236,5 @@ lib/
 * Tamil content review (`reviewed: false` everywhere), including the
   Vasiyam table in `lib/core/astro/porutham.dart` and the Tamil city names.
 * Cross-check the reference charts against Jagannatha Hora.
-* Swiss Ephemeris licence decision (AGPL vs commercial).
 * Store listing assets, privacy-policy URL, Play Data Safety form
   (`docs/data_safety.md`), real AdMob IDs if ads are enabled, release keystore.
