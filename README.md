@@ -17,7 +17,7 @@ ephemeris files `sepl_18.se1`, `semo_18.se1`, `seas_18.se1` (1800–2399 CE).
 | Tool | Version |
 | --- | --- |
 | Flutter | 3.50.1 (stable), Dart 3.14 |
-| Java | 17 |
+| Java | 21 (JDK for Gradle and Android Lint; the app targets Java 17 bytecode) |
 | Android SDK | compileSdk / targetSdk 36, NDK 28.2.13676358 |
 | Xcode | 16+ (iOS deployment target 15.0, Flutter's minimum) |
 | C compiler | `cc` / clang — only for building the host library used by tests |
