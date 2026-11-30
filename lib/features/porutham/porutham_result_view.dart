@@ -248,17 +248,17 @@ class PoruthamSummary extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: Space.xs,
+                    runSpacing: Space.xxs,
                     children: [
-                      Expanded(
-                        child: Text(
-                          content.poruthamKind(item.kind.name)['name']
-                              as String,
-                          style: theme.textTheme.titleMedium,
-                        ),
+                      Text(
+                        content.poruthamKind(item.kind.name)['name'] as String,
+                        style: theme.textTheme.titleMedium,
                       ),
-                      const SizedBox(width: Space.xs),
-                      Flexible(child: StatusBadge(item.status)),
+                      StatusBadge(item.status),
                     ],
                   ),
                   const SizedBox(height: 4),

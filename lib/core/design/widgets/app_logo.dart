@@ -32,6 +32,8 @@ class LogoPainter extends CustomPainter {
     final petals = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = r * 0.045
+      ..strokeJoin = StrokeJoin.round
+      ..strokeCap = StrokeCap.round
       ..color = Brand.saffronGold;
     final glow = Paint()
       ..color = Brand.saffronGold.withValues(alpha: 0.25 * progress)

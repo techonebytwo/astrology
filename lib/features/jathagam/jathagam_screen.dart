@@ -153,7 +153,8 @@ class _Detail extends ConsumerWidget {
           headerSliverBuilder: (context, inner) => [
             SliverAppBar(
               pinned: true,
-              expandedHeight: 236,
+              expandedHeight:
+                  200 + 44 * MediaQuery.textScalerOf(context).scale(1),
               title: Text(b.name),
               actions: [
                 IconButton(
@@ -221,25 +222,27 @@ class _Detail extends ConsumerWidget {
                           ],
                         ),
                         const SizedBox(height: Space.sm),
-                        Wrap(
-                          spacing: Space.xs,
-                          runSpacing: Space.xs,
-                          children: [
-                            InfoChip(
-                              icon: Icons.brightness_3_outlined,
-                              label: '${l.rasi}: ${n.rasis[chart.moon.rasi]}',
-                            ),
-                            InfoChip(
-                              icon: Icons.star_outline,
-                              label:
-                                  '${n.nakshatras[chart.moon.nakshatra]} · ${l.padamNote(chart.moon.padam)}',
-                            ),
-                            InfoChip(
-                              icon: Icons.north_east,
-                              label:
-                                  '${l.lagnam}: ${n.rasis[chart.lagna.rasi]}',
-                            ),
-                          ],
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            spacing: Space.xs,
+                            children: [
+                              InfoChip(
+                                icon: Icons.brightness_3_outlined,
+                                label: '${l.rasi}: ${n.rasis[chart.moon.rasi]}',
+                              ),
+                              InfoChip(
+                                icon: Icons.star_outline,
+                                label:
+                                    '${n.nakshatras[chart.moon.nakshatra]} · ${l.padamNote(chart.moon.padam)}',
+                              ),
+                              InfoChip(
+                                icon: Icons.north_east,
+                                label:
+                                    '${l.lagnam}: ${n.rasis[chart.lagna.rasi]}',
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),

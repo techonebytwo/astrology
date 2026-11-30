@@ -93,26 +93,27 @@ class _PeriodTile extends StatelessWidget {
                   color: colors.textMuted,
                 ),
               ),
+              if (running) const SizedBox(height: 4),
+              if (running)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: Space.xs,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primary.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(Radii.pill),
+                  ),
+                  child: Text(
+                    l.runningNow,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: theme.colorScheme.primary,
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
-        if (running)
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: Space.xs,
-              vertical: 2,
-            ),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primary.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(Radii.pill),
-            ),
-            child: Text(
-              l.runningNow,
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: theme.colorScheme.primary,
-              ),
-            ),
-          ),
       ],
     );
     final progress = running

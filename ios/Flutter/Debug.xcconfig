@@ -1,1 +1,4 @@
 #include "Generated.xcconfig"
+
+// Google sample AdMob app ID; override for production ad builds.
+ADMOB_APP_ID_IOS = ca-app-pub-3940256099942544~1458002511

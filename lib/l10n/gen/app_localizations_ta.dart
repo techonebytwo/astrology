@@ -582,7 +582,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get medium => 'மத்திமம்';
 
   @override
-  String get bad => 'பொருத்தம் இல்லை';
+  String get bad => 'பொருந்தாது';
 
   @override
   String get rajjuWarning =>
