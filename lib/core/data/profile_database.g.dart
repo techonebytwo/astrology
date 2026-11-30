@@ -488,7 +488,7 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
   final int id;
   final String name;
 
-  /// `male` / `female` / `other` ([Gender.name]).
+  /// `male` / `female` / `other` (the `Gender` enum name).
   final String gender;
   final int year;
   final int month;

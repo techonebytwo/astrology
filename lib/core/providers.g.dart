@@ -837,4 +837,4 @@ final class TodayPanchangamProvider
   }
 }
 
-String _$todayPanchangamHash() => r'5fe7daec2cdf6494f980e4844937cbb6ebae7f04';
+String _$todayPanchangamHash() => r'2d6e0a88a70d6044b73f65a9d494810a5b1d94fb';
