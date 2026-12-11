@@ -422,5 +422,146 @@
   "adsPrivacy": "Ad privacy choices",
   "logSaved": "Log ready to share",
   "consentRequired": "Your consent choices are needed to show ads.",
-  "tapToZoom": "Pinch to zoom · tap a house for details"
+  "tapToZoom": "Pinch to zoom · tap a house for details",
+  "fullView": "Full page view",
+  "viewWithoutSaving": "View without saving",
+  "viewJathagam": "View Jathagam",
+  "quickJathagam": "Quick Jathagam",
+  "useTheseDetails": "Use these details",
+  "enterWithoutSaving": "Enter details (don't save)",
+  "enterWithoutSavingBody": "Used only for this match; nothing is stored.",
+  "dasavidhaPorutham": "Dasavidha Porutham (10 poruthams)",
+  "nakshatraPorutham": "Nakshatra Porutham",
+  "nakshatraPoruthamNote": "Partner stars graded from the ten poruthams: Rajju and Vedhai must match; 7+ is Good, 5+ is Medium. Printed almanac tables can differ slightly.",
+  "starsForBride": "Groom stars for the bride ({star})",
+  "@starsForBride": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      }
+    }
+  },
+  "starsForGroom": "Bride stars for the groom ({star})",
+  "@starsForGroom": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      }
+    }
+  },
+  "dasaPorutham": "Dasa-Bhukti Porutham",
+  "upcomingDasa": "Upcoming maha dasas (15 years)",
+  "noDasaSandhi": "No dasa sandhi: their maha dasa changes are more than a year apart.",
+  "dasaSandhiWarning": "Dasa sandhi: bride's {brideLord} dasa begins {brideDate} and groom's {groomLord} dasa begins {groomDate} — within a year of each other.",
+  "@dasaSandhiWarning": {
+    "placeholders": {
+      "brideLord": {
+        "type": "String"
+      },
+      "brideDate": {
+        "type": "String"
+      },
+      "groomLord": {
+        "type": "String"
+      },
+      "groomDate": {
+        "type": "String"
+      }
+    }
+  },
+  "sameDasaNote": "Both are running {lord} maha dasa now.",
+  "@sameDasaNote": {
+    "placeholders": {
+      "lord": {
+        "type": "String"
+      }
+    }
+  },
+  "dasaPoruthamRule": "Rule used: maha dasa changes of both within 12 months (dasa sandhi) are avoided; both running the same maha dasa is treated as medium. Traditions differ — awaiting expert review.",
+  "birthDetails": "Birth details",
+  "birthPanchangam": "Panchangam at birth",
+  "dasaBalanceShort": "Dasa balance (y/m/d)",
+  "weekday": "Weekday",
+  "tamilDateLabel": "Tamil date",
+  "hora": "Hora",
+  "prasannam": "Prasannam",
+  "kpPrasannam": "KP Prasannam",
+  "prasnaTime": "Time of question",
+  "prasnaPlace": "Place",
+  "now": "Now",
+  "chooseArudha": "Choose the Arudam",
+  "arudhaHelp": "Ask the person to pick one rasi (or use the rasi you follow for Arudam).",
+  "castPrasna": "Cast prasna",
+  "prasnaScopeNote": "Shows the chart of the moment (Udayam), Arudam and Panchangam. Prasna Marga, Ashtamangala and Jamakol interpretations are not included.",
+  "udayam": "Udayam (rising)",
+  "arudam": "Arudam",
+  "udayamFromArudam": "Udayam from Arudam",
+  "housesFromArudam": "Planets counted from Arudam",
+  "kpNumber": "Number (1–249)",
+  "kpNumberHelp": "Ask the person to say a number between 1 and 249.",
+  "kpNumberInvalid": "Enter a number from 1 to 249",
+  "kpQuestion": "Question",
+  "kpqMarriage": "Marriage",
+  "kpqJob": "Job / career",
+  "kpqHealth": "Recovery from illness",
+  "kpqProperty": "Property / house",
+  "kpqChild": "Child birth",
+  "kpqTravel": "Foreign travel",
+  "kpqLitigation": "Court case",
+  "kpqEducation": "Education / exam",
+  "kpScopeNote": "KP horary with KP ayanamsa and Placidus cusps. The result applies the main-cusp sub-lord rule and is indicative only.",
+  "kpVerdict": "Indication",
+  "kpVerdictDetail": "Cusp {cusp} sub lord is {subLord}; its star lord {starLord} signifies houses {houses}.",
+  "@kpVerdictDetail": {
+    "placeholders": {
+      "cusp": {
+        "type": "int"
+      },
+      "subLord": {
+        "type": "String"
+      },
+      "starLord": {
+        "type": "String"
+      },
+      "houses": {
+        "type": "String"
+      }
+    }
+  },
+  "kpHouses": "Favourable houses: {fav} · Adverse: {adv}",
+  "@kpHouses": {
+    "placeholders": {
+      "fav": {
+        "type": "String"
+      },
+      "adv": {
+        "type": "String"
+      }
+    }
+  },
+  "kpHits": "Signified favourable: {fav} · adverse: {adv}",
+  "@kpHits": {
+    "placeholders": {
+      "fav": {
+        "type": "String"
+      },
+      "adv": {
+        "type": "String"
+      }
+    }
+  },
+  "kpRulingPlanets": "Ruling planets",
+  "kpDayLord": "Day lord",
+  "kpMoonStar": "Moon star lord",
+  "kpMoonSign": "Moon sign lord",
+  "kpLagnaStar": "Lagna star lord",
+  "kpLagnaSign": "Lagna sign lord",
+  "kpCusps": "Cusps",
+  "kpSign": "Sign lord",
+  "kpStar": "Star lord",
+  "kpSub": "Sub lord",
+  "kpHouse": "House",
+  "kpSignificators": "House significators",
+  "kpSignificatorsNote": "A: planets in the star of occupants · B: occupants · C: planets in the star of the house lord · D: house lord.",
+  "tools": "Prasannam tools"
 }

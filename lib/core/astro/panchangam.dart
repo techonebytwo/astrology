@@ -26,6 +26,46 @@ int karanamNameIndex(int k) {
 /// Gregorian [year] (Prabhava began in April 1987).
 int tamilYearIndex(int year) => ((year - 1987) % 60 + 60) % 60;
 
+/// Hora sequence (descending orbital speed) used for planetary hours.
+const List<Planet> horaOrder = [
+  Planet.sun,
+  Planet.venus,
+  Planet.mercury,
+  Planet.moon,
+  Planet.saturn,
+  Planet.jupiter,
+  Planet.mars,
+];
+
+/// Panchangam elements at an exact moment (birth or prasna time).
+class MomentPanchang {
+  const MomentPanchang({
+    required this.tithi,
+    required this.nakshatra,
+    required this.yogam,
+    required this.karanam,
+    required this.vedicWeekday,
+    required this.horaLord,
+    required this.tamilDate,
+    required this.sunrise,
+  });
+
+  final int tithi;
+  final int nakshatra;
+  final int yogam;
+
+  /// Index into the karanam name table.
+  final int karanam;
+
+  /// ISO weekday of the Hindu day (which begins at sunrise).
+  final int vedicWeekday;
+
+  /// Lord of the (equal, one-hour) hora running at the moment.
+  final Planet horaLord;
+  final TamilDate tamilDate;
+  final DateTime sunrise;
+}
+
 /// Computes the daily Panchangam.
 class PanchangamCalculator {
   PanchangamCalculator(this.eph, {this.ayanamsa = Ayanamsa.lahiri});
@@ -248,4 +288,55 @@ class PanchangamCalculator {
       ),
     );
   }
+
+  /// Panchangam at an exact UTC moment at a place.
+  MomentPanchang atMoment({
+    required DateTime utc,
+    required String zone,
+    required double latitude,
+    required double longitude,
+  }) {
+    final jd = eph.julianDayUt(utc);
+    final wall = toZoneWallClock(zone, utc);
+    var day = DateTime.utc(wall.year, wall.month, wall.day);
+    var midnight = resolveLocalTime(zone, day.year, day.month, day.day).utc;
+    var sunrise = sunTimes(midnight, latitude, longitude).sunrise;
+    if (utc.isBefore(sunrise)) {
+      // Before sunrise the Hindu day is still the previous one.
+      day = day.subtract(const Duration(days: 1));
+      midnight = resolveLocalTime(zone, day.year, day.month, day.day).utc;
+      sunrise = sunTimes(midnight, latitude, longitude).sunrise;
+    }
+    final weekday = day.weekday;
+    final hoursSinceRise = utc.difference(sunrise).inMinutes ~/ 60;
+    final first = horaOrder.indexOf(weekdayLordOf(weekday));
+    return MomentPanchang(
+      tithi: (tithiAngle(jd) / 12).floor() % 30,
+      nakshatra: (_moon(jd) / nakshatraArc).floor() % 27,
+      yogam: (yogamAngle(jd) / nakshatraArc).floor() % 27,
+      karanam: karanamNameIndex((tithiAngle(jd) / 6).floor() % 60),
+      vedicWeekday: weekday,
+      horaLord: horaOrder[(first + hoursSinceRise) % 7],
+      tamilDate: tamilDate(
+        year: wall.year,
+        month: wall.month,
+        day: wall.day,
+        zone: zone,
+        latitude: latitude,
+        longitude: longitude,
+      ),
+      sunrise: sunrise,
+    );
+  }
 }
+
+/// Lord of an ISO weekday (1 = Monday → Moon … 7 = Sunday → Sun).
+Planet weekdayLordOf(int isoWeekday) => const [
+  Planet.moon,
+  Planet.mars,
+  Planet.mercury,
+  Planet.jupiter,
+  Planet.venus,
+  Planet.saturn,
+  Planet.sun,
+][isoWeekday - 1];

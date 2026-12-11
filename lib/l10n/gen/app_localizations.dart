@@ -1507,6 +1507,424 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pinch to zoom · tap a house for details'**
   String get tapToZoom;
+
+  /// No description provided for @fullView.
+  ///
+  /// In en, this message translates to:
+  /// **'Full page view'**
+  String get fullView;
+
+  /// No description provided for @viewWithoutSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'View without saving'**
+  String get viewWithoutSaving;
+
+  /// No description provided for @viewJathagam.
+  ///
+  /// In en, this message translates to:
+  /// **'View Jathagam'**
+  String get viewJathagam;
+
+  /// No description provided for @quickJathagam.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Jathagam'**
+  String get quickJathagam;
+
+  /// No description provided for @useTheseDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these details'**
+  String get useTheseDetails;
+
+  /// No description provided for @enterWithoutSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter details (don\'t save)'**
+  String get enterWithoutSaving;
+
+  /// No description provided for @enterWithoutSavingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Used only for this match; nothing is stored.'**
+  String get enterWithoutSavingBody;
+
+  /// No description provided for @dasavidhaPorutham.
+  ///
+  /// In en, this message translates to:
+  /// **'Dasavidha Porutham (10 poruthams)'**
+  String get dasavidhaPorutham;
+
+  /// No description provided for @nakshatraPorutham.
+  ///
+  /// In en, this message translates to:
+  /// **'Nakshatra Porutham'**
+  String get nakshatraPorutham;
+
+  /// No description provided for @nakshatraPoruthamNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner stars graded from the ten poruthams: Rajju and Vedhai must match; 7+ is Good, 5+ is Medium. Printed almanac tables can differ slightly.'**
+  String get nakshatraPoruthamNote;
+
+  /// No description provided for @starsForBride.
+  ///
+  /// In en, this message translates to:
+  /// **'Groom stars for the bride ({star})'**
+  String starsForBride(String star);
+
+  /// No description provided for @starsForGroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bride stars for the groom ({star})'**
+  String starsForGroom(String star);
+
+  /// No description provided for @dasaPorutham.
+  ///
+  /// In en, this message translates to:
+  /// **'Dasa-Bhukti Porutham'**
+  String get dasaPorutham;
+
+  /// No description provided for @upcomingDasa.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming maha dasas (15 years)'**
+  String get upcomingDasa;
+
+  /// No description provided for @noDasaSandhi.
+  ///
+  /// In en, this message translates to:
+  /// **'No dasa sandhi: their maha dasa changes are more than a year apart.'**
+  String get noDasaSandhi;
+
+  /// No description provided for @dasaSandhiWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Dasa sandhi: bride\'s {brideLord} dasa begins {brideDate} and groom\'s {groomLord} dasa begins {groomDate} — within a year of each other.'**
+  String dasaSandhiWarning(
+    String brideLord,
+    String brideDate,
+    String groomLord,
+    String groomDate,
+  );
+
+  /// No description provided for @sameDasaNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Both are running {lord} maha dasa now.'**
+  String sameDasaNote(String lord);
+
+  /// No description provided for @dasaPoruthamRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule used: maha dasa changes of both within 12 months (dasa sandhi) are avoided; both running the same maha dasa is treated as medium. Traditions differ — awaiting expert review.'**
+  String get dasaPoruthamRule;
+
+  /// No description provided for @birthDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth details'**
+  String get birthDetails;
+
+  /// No description provided for @birthPanchangam.
+  ///
+  /// In en, this message translates to:
+  /// **'Panchangam at birth'**
+  String get birthPanchangam;
+
+  /// No description provided for @dasaBalanceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Dasa balance (y/m/d)'**
+  String get dasaBalanceShort;
+
+  /// No description provided for @weekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekday'**
+  String get weekday;
+
+  /// No description provided for @tamilDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tamil date'**
+  String get tamilDateLabel;
+
+  /// No description provided for @hora.
+  ///
+  /// In en, this message translates to:
+  /// **'Hora'**
+  String get hora;
+
+  /// No description provided for @prasannam.
+  ///
+  /// In en, this message translates to:
+  /// **'Prasannam'**
+  String get prasannam;
+
+  /// No description provided for @kpPrasannam.
+  ///
+  /// In en, this message translates to:
+  /// **'KP Prasannam'**
+  String get kpPrasannam;
+
+  /// No description provided for @prasnaTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of question'**
+  String get prasnaTime;
+
+  /// No description provided for @prasnaPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get prasnaPlace;
+
+  /// No description provided for @now.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get now;
+
+  /// No description provided for @chooseArudha.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the Arudam'**
+  String get chooseArudha;
+
+  /// No description provided for @arudhaHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the person to pick one rasi (or use the rasi you follow for Arudam).'**
+  String get arudhaHelp;
+
+  /// No description provided for @castPrasna.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast prasna'**
+  String get castPrasna;
+
+  /// No description provided for @prasnaScopeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the chart of the moment (Udayam), Arudam and Panchangam. Prasna Marga, Ashtamangala and Jamakol interpretations are not included.'**
+  String get prasnaScopeNote;
+
+  /// No description provided for @udayam.
+  ///
+  /// In en, this message translates to:
+  /// **'Udayam (rising)'**
+  String get udayam;
+
+  /// No description provided for @arudam.
+  ///
+  /// In en, this message translates to:
+  /// **'Arudam'**
+  String get arudam;
+
+  /// No description provided for @udayamFromArudam.
+  ///
+  /// In en, this message translates to:
+  /// **'Udayam from Arudam'**
+  String get udayamFromArudam;
+
+  /// No description provided for @housesFromArudam.
+  ///
+  /// In en, this message translates to:
+  /// **'Planets counted from Arudam'**
+  String get housesFromArudam;
+
+  /// No description provided for @kpNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Number (1–249)'**
+  String get kpNumber;
+
+  /// No description provided for @kpNumberHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the person to say a number between 1 and 249.'**
+  String get kpNumberHelp;
+
+  /// No description provided for @kpNumberInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 1 to 249'**
+  String get kpNumberInvalid;
+
+  /// No description provided for @kpQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get kpQuestion;
+
+  /// No description provided for @kpqMarriage.
+  ///
+  /// In en, this message translates to:
+  /// **'Marriage'**
+  String get kpqMarriage;
+
+  /// No description provided for @kpqJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Job / career'**
+  String get kpqJob;
+
+  /// No description provided for @kpqHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery from illness'**
+  String get kpqHealth;
+
+  /// No description provided for @kpqProperty.
+  ///
+  /// In en, this message translates to:
+  /// **'Property / house'**
+  String get kpqProperty;
+
+  /// No description provided for @kpqChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Child birth'**
+  String get kpqChild;
+
+  /// No description provided for @kpqTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Foreign travel'**
+  String get kpqTravel;
+
+  /// No description provided for @kpqLitigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Court case'**
+  String get kpqLitigation;
+
+  /// No description provided for @kpqEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education / exam'**
+  String get kpqEducation;
+
+  /// No description provided for @kpScopeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'KP horary with KP ayanamsa and Placidus cusps. The result applies the main-cusp sub-lord rule and is indicative only.'**
+  String get kpScopeNote;
+
+  /// No description provided for @kpVerdict.
+  ///
+  /// In en, this message translates to:
+  /// **'Indication'**
+  String get kpVerdict;
+
+  /// No description provided for @kpVerdictDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Cusp {cusp} sub lord is {subLord}; its star lord {starLord} signifies houses {houses}.'**
+  String kpVerdictDetail(
+    int cusp,
+    String subLord,
+    String starLord,
+    String houses,
+  );
+
+  /// No description provided for @kpHouses.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourable houses: {fav} · Adverse: {adv}'**
+  String kpHouses(String fav, String adv);
+
+  /// No description provided for @kpHits.
+  ///
+  /// In en, this message translates to:
+  /// **'Signified favourable: {fav} · adverse: {adv}'**
+  String kpHits(String fav, String adv);
+
+  /// No description provided for @kpRulingPlanets.
+  ///
+  /// In en, this message translates to:
+  /// **'Ruling planets'**
+  String get kpRulingPlanets;
+
+  /// No description provided for @kpDayLord.
+  ///
+  /// In en, this message translates to:
+  /// **'Day lord'**
+  String get kpDayLord;
+
+  /// No description provided for @kpMoonStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon star lord'**
+  String get kpMoonStar;
+
+  /// No description provided for @kpMoonSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon sign lord'**
+  String get kpMoonSign;
+
+  /// No description provided for @kpLagnaStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Lagna star lord'**
+  String get kpLagnaStar;
+
+  /// No description provided for @kpLagnaSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Lagna sign lord'**
+  String get kpLagnaSign;
+
+  /// No description provided for @kpCusps.
+  ///
+  /// In en, this message translates to:
+  /// **'Cusps'**
+  String get kpCusps;
+
+  /// No description provided for @kpSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign lord'**
+  String get kpSign;
+
+  /// No description provided for @kpStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Star lord'**
+  String get kpStar;
+
+  /// No description provided for @kpSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub lord'**
+  String get kpSub;
+
+  /// No description provided for @kpHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'House'**
+  String get kpHouse;
+
+  /// No description provided for @kpSignificators.
+  ///
+  /// In en, this message translates to:
+  /// **'House significators'**
+  String get kpSignificators;
+
+  /// No description provided for @kpSignificatorsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A: planets in the star of occupants · B: occupants · C: planets in the star of the house lord · D: house lord.'**
+  String get kpSignificatorsNote;
+
+  /// No description provided for @tools.
+  ///
+  /// In en, this message translates to:
+  /// **'Prasannam tools'**
+  String get tools;
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jathagam/app/router.dart';
+import 'package:jathagam/core/astro/models/birth_data.dart';
 import 'package:jathagam/core/astro/models/chart.dart';
 import 'package:jathagam/core/data/profile.dart';
 import 'package:jathagam/core/design/colors.dart';
@@ -21,7 +22,7 @@ import 'package:jathagam/features/jathagam/tabs/yogam_tab.dart';
 import 'package:jathagam/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum _Action { shareImage, exportPdf, edit, delete }
+enum _Action { fullView, shareImage, exportPdf, save, edit, delete }
 
 class JathagamScreen extends ConsumerWidget {
   const JathagamScreen({required this.profileId, super.key});
@@ -72,10 +73,38 @@ class JathagamScreen extends ConsumerWidget {
   }
 }
 
+/// Shows a Jathagam for birth details that are not saved anywhere.
+class JathagamViewScreen extends ConsumerWidget {
+  const JathagamViewScreen({required this.birth, super.key});
+
+  final BirthData birth;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    return ref
+        .watch(chartProvider(birth))
+        .when(
+          loading: () => PageScaffold(
+            appBar: AppBar(title: Text(birth.name)),
+            body: SkeletonList(label: l.calculating),
+          ),
+          error: (e, _) => PageScaffold(
+            appBar: AppBar(title: Text(birth.name)),
+            body: ErrorState(
+              onRetry: () => ref.invalidate(chartProvider(birth)),
+            ),
+          ),
+          data: (c) => _Detail(profile: null, chart: c),
+        );
+  }
+}
+
 class _Detail extends ConsumerWidget {
   const _Detail({required this.profile, required this.chart});
 
-  final Profile profile;
+  /// Null when the Jathagam is shown without being saved.
+  final Profile? profile;
   final JathagamChart chart;
 
   Future<void> _onAction(BuildContext context, WidgetRef ref, _Action a) async {
@@ -97,14 +126,27 @@ class _Detail extends ConsumerWidget {
             ref.read(settingsProvider).chartStyle,
           );
         }
+      case _Action.fullView:
+        await context.push(Routes.fullReport, extra: chart.birth);
+      case _Action.save:
+        await ref.read(profileRepositoryProvider).create(chart.birth, (
+          moonRasi: chart.moon.rasi,
+          moonNakshatra: chart.moon.nakshatra,
+          lagnaRasi: chart.lagna.rasi,
+        ));
+        if (context.mounted) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(l.profileSaved)));
+          context.pop();
+        }
       case _Action.edit:
-        await context.push(Routes.editProfile(profile.id));
+        await context.push(Routes.editProfile(profile!.id));
       case _Action.delete:
         final ok = await showDialog<bool>(
           context: context,
           builder: (c) => AlertDialog(
             title: Text(l.deleteProfileTitle),
-            content: Text(l.deleteProfileBody(profile.birth.name)),
+            content: Text(l.deleteProfileBody(chart.birth.name)),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(c, false),
@@ -122,7 +164,7 @@ class _Detail extends ConsumerWidget {
           ),
         );
         if (ok ?? false) {
-          await ref.read(profileRepositoryProvider).delete(profile.id);
+          await ref.read(profileRepositoryProvider).delete(profile!.id);
           if (context.mounted) {
             ScaffoldMessenger.of(context)
                 .showSnackBar(SnackBar(content: Text(l.profileDeleted)));
@@ -137,7 +179,8 @@ class _Detail extends ConsumerWidget {
     final l = context.l10n;
     final n = context.names;
     final theme = Theme.of(context);
-    final b = profile.birth;
+    final b = chart.birth;
+    final saved = profile != null;
     final tabs = [
       l.tabCharts,
       l.tabPlanets,
@@ -157,6 +200,17 @@ class _Detail extends ConsumerWidget {
                   200 + 44 * MediaQuery.textScalerOf(context).scale(1),
               title: Text(b.name),
               actions: [
+                if (!saved)
+                  IconButton(
+                    tooltip: l.save,
+                    onPressed: () => _onAction(context, ref, _Action.save),
+                    icon: const Icon(Icons.bookmark_add_outlined),
+                  ),
+                IconButton(
+                  tooltip: l.fullView,
+                  onPressed: () => _onAction(context, ref, _Action.fullView),
+                  icon: const Icon(Icons.article_outlined),
+                ),
                 IconButton(
                   tooltip: l.shareImage,
                   onPressed: () => _onAction(context, ref, _Action.shareImage),
@@ -170,8 +224,13 @@ class _Detail extends ConsumerWidget {
                       value: _Action.exportPdf,
                       child: Text(l.exportPdf),
                     ),
-                    PopupMenuItem(value: _Action.edit, child: Text(l.edit)),
-                    PopupMenuItem(value: _Action.delete, child: Text(l.delete)),
+                    if (saved)
+                      PopupMenuItem(value: _Action.edit, child: Text(l.edit)),
+                    if (saved)
+                      PopupMenuItem(
+                        value: _Action.delete,
+                        child: Text(l.delete),
+                      ),
                   ],
                 ),
               ],

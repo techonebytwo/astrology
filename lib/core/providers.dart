@@ -8,6 +8,7 @@ import 'package:jathagam/core/astro/astro_engine.dart';
 import 'package:jathagam/core/astro/models/birth_data.dart';
 import 'package:jathagam/core/astro/models/chart.dart';
 import 'package:jathagam/core/astro/models/panchangam.dart';
+import 'package:jathagam/core/astro/panchangam.dart';
 import 'package:jathagam/core/astro/time_conversion.dart';
 import 'package:jathagam/core/bootstrap.dart';
 import 'package:jathagam/core/data/app_settings.dart';
@@ -93,6 +94,13 @@ Stream<Profile?> profile(Ref ref, int id) =>
 Future<JathagamChart> chart(Ref ref, BirthData birth) {
   final astro = ref.watch(settingsProvider.select((s) => s.astro));
   return ref.watch(astroEngineProvider).chart(birth, astro);
+}
+
+/// Panchangam at the moment of birth.
+@riverpod
+Future<MomentPanchang> birthPanchang(Ref ref, BirthData birth) {
+  final astro = ref.watch(settingsProvider.select((s) => s.astro));
+  return ref.watch(astroEngineProvider).birthPanchang(birth, astro);
 }
 
 /// Content for the current language.

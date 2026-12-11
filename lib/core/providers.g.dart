@@ -667,6 +667,90 @@ final class ChartFamily extends $Family
   String toString() => r'chartProvider';
 }
 
+/// Panchangam at the moment of birth.
+
+@ProviderFor(birthPanchang)
+final birthPanchangProvider = BirthPanchangFamily._();
+
+/// Panchangam at the moment of birth.
+
+final class BirthPanchangProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<MomentPanchang>,
+          MomentPanchang,
+          FutureOr<MomentPanchang>
+        >
+    with $FutureModifier<MomentPanchang>, $FutureProvider<MomentPanchang> {
+  /// Panchangam at the moment of birth.
+  BirthPanchangProvider._({
+    required BirthPanchangFamily super.from,
+    required BirthData super.argument,
+  }) : super(
+         retry: null,
+         name: r'birthPanchangProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$birthPanchangHash();
+
+  @override
+  String toString() {
+    return r'birthPanchangProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<MomentPanchang> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<MomentPanchang> create(Ref ref) {
+    final argument = this.argument as BirthData;
+    return birthPanchang(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is BirthPanchangProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$birthPanchangHash() => r'ceb3dab0c7abf2974a2cc4f2f09c1cde9bf1cac8';
+
+/// Panchangam at the moment of birth.
+
+final class BirthPanchangFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<MomentPanchang>, BirthData> {
+  BirthPanchangFamily._()
+    : super(
+        retry: null,
+        name: r'birthPanchangProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Panchangam at the moment of birth.
+
+  BirthPanchangProvider call(BirthData birth) =>
+      BirthPanchangProvider._(argument: birth, from: this);
+
+  @override
+  String toString() => r'birthPanchangProvider';
+}
+
 /// Content for the current language.
 
 @ProviderFor(content)

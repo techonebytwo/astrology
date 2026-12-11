@@ -84,6 +84,35 @@ class HomeScreen extends ConsumerWidget {
                     2,
                   ),
                   const SizedBox(height: Space.sm),
+                  enter(
+                    Wrap(
+                      spacing: Space.xs,
+                      runSpacing: Space.xs,
+                      children: [
+                        ActionChip(
+                          avatar: const Icon(
+                            Icons.visibility_outlined,
+                            size: 18,
+                          ),
+                          label: Text(l.quickJathagam),
+                          onPressed: () =>
+                              context.push('${Routes.newProfile}?mode=view'),
+                        ),
+                        ActionChip(
+                          avatar: const Icon(Icons.blur_circular, size: 18),
+                          label: Text(l.prasannam),
+                          onPressed: () => context.push(Routes.prasna),
+                        ),
+                        ActionChip(
+                          avatar: const Icon(Icons.pin_outlined, size: 18),
+                          label: Text(l.kpPrasannam),
+                          onPressed: () => context.push(Routes.kp),
+                        ),
+                      ],
+                    ),
+                    3,
+                  ),
+                  const SizedBox(height: Space.sm),
                   const KolamDivider(),
                   SectionHeader(
                     l.myProfiles,

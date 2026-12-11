@@ -27,12 +27,20 @@ class ProfileFormScreen extends ConsumerStatefulWidget {
     super.key,
     this.profileId,
     this.returnSelection = false,
+    this.returnUnsaved = false,
+    this.viewOnly = false,
   });
 
   final int? profileId;
 
   /// When true, pops with the new profile id instead of opening the chart.
   final bool returnSelection;
+
+  /// When true, nothing is saved: pops with the entered [BirthData].
+  final bool returnUnsaved;
+
+  /// When true, the main button shows the Jathagam without saving.
+  final bool viewOnly;
 
   @override
   ConsumerState<ProfileFormScreen> createState() => _ProfileFormScreenState();
@@ -134,13 +142,33 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
     }
   }
 
-  Future<void> _save() async {
+  bool _validateAll() {
     for (var s = 0; s < 3; s++) {
       if (!_validateStep(s)) {
         setState(() => _step = s);
-        return;
+        return false;
       }
     }
+    return true;
+  }
+
+  /// Uses the details without storing anything.
+  void _useWithoutSaving() {
+    if (!_validateAll()) return;
+    final birth = _birth();
+    if (widget.returnUnsaved) {
+      context.pop(birth);
+    } else {
+      unawaited(context.push(Routes.viewJathagam, extra: birth));
+    }
+  }
+
+  Future<void> _save() async {
+    if (widget.returnUnsaved || widget.viewOnly) {
+      _useWithoutSaving();
+      return;
+    }
+    if (!_validateAll()) return;
     setState(() => _saving = true);
     final birth = _birth();
     final repo = ref.read(profileRepositoryProvider);
@@ -185,7 +213,13 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
     final l = context.l10n;
     return PageScaffold(
       appBar: AppBar(
-        title: Text(widget.profileId == null ? l.newProfile : l.editProfile),
+        title: Text(
+          widget.viewOnly
+              ? l.quickJathagam
+              : widget.profileId == null
+              ? l.newProfile
+              : l.editProfile,
+        ),
       ),
       body: !_loaded
           ? const SkeletonList()
@@ -205,33 +239,51 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
                 }
               },
               onStepCancel: _step == 0 ? null : () => setState(() => _step--),
-              controlsBuilder: (context, details) => Padding(
-                padding: const EdgeInsets.only(top: Space.md),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: FilledButton(
-                        onPressed: _saving ? null : details.onStepContinue,
-                        child: _saving
-                            ? const SizedBox.square(
-                                dimension: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : Text(_step == 2 ? l.saveProfile : l.next),
-                      ),
+              controlsBuilder: (context, details) =>
+                  Padding(
+                    padding: const EdgeInsets.only(top: Space.md),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: FilledButton(
+                            onPressed: _saving ? null : details.onStepContinue,
+                            child: _saving
+                                ? const SizedBox.square(
+                                    dimension: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : Text(
+                                    _step < 2
+                                        ? l.next
+                                        : widget.returnUnsaved
+                                        ? l.useTheseDetails
+                                        : widget.viewOnly
+                                        ? l.viewJathagam
+                                        : l.saveProfile,
+                                  ),
+                          ),
+                        ),
+                        if (details.onStepCancel != null) ...[
+                          const SizedBox(width: Space.sm),
+                          TextButton(
+                            onPressed: details.onStepCancel,
+                            child: Text(l.back),
+                          ),
+                        ],
+                      ],
                     ),
-                    if (details.onStepCancel != null) ...[
-                      const SizedBox(width: Space.sm),
-                      TextButton(
-                        onPressed: details.onStepCancel,
-                        child: Text(l.back),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
+                  ).withViewOption(
+                    show:
+                        _step == 2 &&
+                        widget.profileId == null &&
+                        !widget.returnSelection &&
+                        !widget.returnUnsaved &&
+                        !widget.viewOnly,
+                    label: l.viewWithoutSaving,
+                    onPressed: _saving ? null : _useWithoutSaving,
+                  ),
               steps: [
                 Step(
                   title: Text(l.stepNameGender),
@@ -498,6 +550,29 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
             ],
           ),
         ],
+      ],
+    );
+  }
+}
+
+extension on Widget {
+  /// Adds a secondary "view without saving" button under the step controls.
+  Widget withViewOption({
+    required bool show,
+    required String label,
+    required VoidCallback? onPressed,
+  }) {
+    if (!show) return this;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        this,
+        const SizedBox(height: Space.xs),
+        OutlinedButton.icon(
+          onPressed: onPressed,
+          icon: const Icon(Icons.visibility_outlined),
+          label: Text(label),
+        ),
       ],
     );
   }

@@ -1,10 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jathagam/app/router.dart';
+import 'package:jathagam/core/astro/models/birth_data.dart';
 import 'package:jathagam/core/astro/models/chart.dart';
 import 'package:jathagam/core/astro/models/porutham_result.dart';
 import 'package:jathagam/core/astro/porutham.dart';
-import 'package:jathagam/core/data/profile.dart';
+import 'package:jathagam/core/astro/porutham_extra.dart';
 import 'package:jathagam/core/design/colors.dart';
 import 'package:jathagam/core/design/tokens.dart';
 import 'package:jathagam/core/design/widgets/glass_card.dart';
@@ -12,12 +13,14 @@ import 'package:jathagam/core/design/widgets/page_scaffold.dart';
 import 'package:jathagam/core/design/widgets/states.dart';
 import 'package:jathagam/core/providers.dart';
 import 'package:jathagam/core/utils/app_logger.dart';
+import 'package:jathagam/core/utils/formatters.dart';
 import 'package:jathagam/features/common/profile_tile.dart';
 import 'package:jathagam/features/porutham/porutham_result_view.dart';
 import 'package:jathagam/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Pick bride and groom → compute charts → show the ten poruthams.
+/// Pick bride and groom (saved profiles or details entered without saving)
+/// → compute charts → show all poruthams.
 class PoruthamScreen extends ConsumerStatefulWidget {
   const PoruthamScreen({super.key});
 
@@ -26,20 +29,20 @@ class PoruthamScreen extends ConsumerStatefulWidget {
 }
 
 class _PoruthamScreenState extends ConsumerState<PoruthamScreen> {
-  Profile? _bride;
-  Profile? _groom;
+  BirthData? _bride;
+  BirthData? _groom;
   bool _busy = false;
   String? _error;
   PoruthamData? _result;
 
-  Future<Profile?> _pick() async {
+  Future<BirthData?> _pick() async {
     final l = context.l10n;
-    final result = await showModalBottomSheet<Object>(
+    final choice = await showModalBottomSheet<Object>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (context) => FractionallySizedBox(
-        heightFactor: 0.8,
+        heightFactor: 0.85,
         child: Consumer(
           builder: (context, ref, _) {
             final profiles = ref.watch(profilesProvider);
@@ -48,6 +51,12 @@ class _PoruthamScreenState extends ConsumerState<PoruthamScreen> {
                 Text(
                   l.selectProfile,
                   style: Theme.of(context).textTheme.titleLarge,
+                ),
+                ListTile(
+                  leading: const Icon(Icons.edit_note),
+                  title: Text(l.enterWithoutSaving),
+                  subtitle: Text(l.enterWithoutSavingBody),
+                  onTap: () => Navigator.pop(context, 'temp'),
                 ),
                 ListTile(
                   leading: const Icon(Icons.person_add_alt),
@@ -71,7 +80,8 @@ class _PoruthamScreenState extends ConsumerState<PoruthamScreen> {
                                 const SizedBox(height: Space.xs),
                             itemBuilder: (c, i) => ProfileListTile(
                               profile: list[i],
-                              onTap: () => Navigator.pop(context, list[i]),
+                              onTap: () =>
+                                  Navigator.pop(context, list[i].birth),
                             ),
                           ),
                   ),
@@ -82,12 +92,16 @@ class _PoruthamScreenState extends ConsumerState<PoruthamScreen> {
         ),
       ),
     );
-    if (result == 'create' && mounted) {
+    if (!mounted) return null;
+    if (choice == 'temp') {
+      return await context.push<BirthData>('${Routes.newProfile}?pick=temp');
+    }
+    if (choice == 'create') {
       final id = await context.push<int>('${Routes.newProfile}?pick=1');
       if (id == null) return null;
-      return await ref.read(profileRepositoryProvider).byId(id);
+      return (await ref.read(profileRepositoryProvider).byId(id))?.birth;
     }
-    return result is Profile ? result : null;
+    return choice is BirthData ? choice : null;
   }
 
   Future<void> _match() async {
@@ -96,7 +110,7 @@ class _PoruthamScreenState extends ConsumerState<PoruthamScreen> {
       setState(() => _error = l.needTwoProfiles);
       return;
     }
-    if (_bride!.id == _groom!.id) {
+    if (_bride == _groom) {
       setState(() => _error = l.sameProfileError);
       return;
     }
@@ -108,21 +122,34 @@ class _PoruthamScreenState extends ConsumerState<PoruthamScreen> {
       final astro = ref.read(settingsProvider).astro;
       final engine = ref.read(astroEngineProvider);
       final charts = await Future.wait([
-        engine.chart(_bride!.birth, astro),
-        engine.chart(_groom!.birth, astro),
+        engine.chart(_bride!, astro),
+        engine.chart(_groom!, astro),
       ]);
       PoruthamPartner partner(JathagamChart c) =>
           PoruthamPartner(nakshatra: c.moon.nakshatra, rasi: c.moon.rasi);
-      final result = matchPorutham(
-        bride: partner(charts[0]),
-        groom: partner(charts[1]),
-      );
+      final b = charts[0];
+      final g = charts[1];
+      final result = matchPorutham(bride: partner(b), groom: partner(g));
       if (!mounted) return;
       setState(() {
         _result = PoruthamData(
-          brideChart: charts[0],
-          groomChart: charts[1],
+          brideChart: b,
+          groomChart: g,
           result: result,
+          dasa: dasaPorutham(
+            bride: b.dasas,
+            groom: g.dasas,
+            reference: DateTime.now().toUtc(),
+          ),
+          brideStars: nakshatraPoruthamTable(
+            nakshatra: b.moon.nakshatra,
+            rasi: b.moon.rasi,
+          ),
+          groomStars: nakshatraPoruthamTable(
+            nakshatra: g.moon.nakshatra,
+            rasi: g.moon.rasi,
+            forGroom: true,
+          ),
         );
         _busy = false;
       });
@@ -159,7 +186,7 @@ class _PoruthamScreenState extends ConsumerState<PoruthamScreen> {
                 _Slot(
                   label: l.chooseBride,
                   icon: Icons.face_3_outlined,
-                  profile: _bride,
+                  birth: _bride,
                   onTap: () async {
                     final p = await _pick();
                     if (p != null) setState(() => _bride = p);
@@ -176,7 +203,7 @@ class _PoruthamScreenState extends ConsumerState<PoruthamScreen> {
                 _Slot(
                   label: l.chooseGroom,
                   icon: Icons.face_outlined,
-                  profile: _groom,
+                  birth: _groom,
                   onTap: () async {
                     final p = await _pick();
                     if (p != null) setState(() => _groom = p);
@@ -219,26 +246,27 @@ class _Slot extends StatelessWidget {
   const _Slot({
     required this.label,
     required this.icon,
-    required this.profile,
+    required this.birth,
     required this.onTap,
   });
 
   final String label;
   final IconData icon;
-  final Profile? profile;
+  final BirthData? birth;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final p = profile;
+    final b = birth;
+    final l = context.l10n;
     return GlassCard(
       onTap: onTap,
-      semanticLabel: '$label: ${p?.birth.name ?? context.l10n.selectProfile}',
+      semanticLabel: '$label: ${b?.name ?? l.selectProfile}',
       child: ExcludeSemantics(
         child: Row(
           children: [
-            if (p == null)
+            if (b == null)
               CircleAvatar(
                 radius: 24,
                 backgroundColor: theme.colorScheme.primary.withValues(
@@ -247,7 +275,7 @@ class _Slot extends StatelessWidget {
                 child: Icon(icon, color: theme.colorScheme.primary),
               )
             else
-              ProfileAvatar(name: p.birth.name),
+              ProfileAvatar(name: b.name),
             const SizedBox(width: Space.md),
             Expanded(
               child: Column(
@@ -260,12 +288,20 @@ class _Slot extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    p?.birth.name ?? context.l10n.selectProfile,
+                    b?.name ?? l.selectProfile,
                     style: theme.textTheme.titleMedium,
                   ),
-                  if (p != null)
+                  if (b != null)
                     Text(
-                      profileStarLine(context, p),
+                      formatBirth(
+                        b.year,
+                        b.month,
+                        b.day,
+                        b.hour,
+                        b.minute,
+                        context.lang,
+                        timeUnknown: b.timeUnknown,
+                      ),
                       style: theme.textTheme.bodySmall,
                     ),
                 ],

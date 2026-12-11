@@ -3,8 +3,10 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jathagam/core/astro/models/chart.dart';
+import 'package:jathagam/core/astro/models/dasa_period.dart';
 import 'package:jathagam/core/astro/models/enums.dart';
 import 'package:jathagam/core/astro/models/porutham_result.dart';
+import 'package:jathagam/core/astro/porutham_extra.dart';
 import 'package:jathagam/core/data/content_repository.dart';
 import 'package:jathagam/core/design/colors.dart';
 import 'package:jathagam/core/design/tokens.dart';
@@ -14,6 +16,7 @@ import 'package:jathagam/core/design/widgets/states.dart';
 import 'package:jathagam/core/design/widgets/status_badge.dart';
 import 'package:jathagam/core/providers.dart';
 import 'package:jathagam/core/utils/app_logger.dart';
+import 'package:jathagam/core/utils/formatters.dart';
 import 'package:jathagam/features/jathagam/export/offscreen.dart';
 import 'package:jathagam/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,11 +30,21 @@ class PoruthamData {
     required this.brideChart,
     required this.groomChart,
     required this.result,
+    this.dasa,
+    this.brideStars = const [],
+    this.groomStars = const [],
   });
 
   final JathagamChart brideChart;
   final JathagamChart groomChart;
   final PoruthamResult result;
+  final DasaPoruthamResult? dasa;
+
+  /// Nakshatra Porutham: groom stars graded for this bride.
+  final List<StarMatch> brideStars;
+
+  /// Bride stars graded for this groom.
+  final List<StarMatch> groomStars;
 }
 
 enum SevvaiStatus { none, present, cancelled }
@@ -125,7 +138,12 @@ class PoruthamResultView extends ConsumerWidget {
           width: size.width,
           color: Theme.of(context).colorScheme.surface,
           padding: const EdgeInsets.all(Space.md),
-          child: PoruthamSummary(data: data, content: content, animate: false),
+          child: PoruthamSummary(
+            data: data,
+            content: content,
+            animate: false,
+            showStarTables: false,
+          ),
         ),
         logicalSize: size,
         pixelRatio: 2.5,
@@ -168,11 +186,15 @@ class PoruthamSummary extends StatelessWidget {
     required this.content,
     required this.animate,
     super.key,
+    this.showStarTables = true,
   });
 
   final PoruthamData data;
   final AstroContent content;
   final bool animate;
+
+  /// The 27-star tables are long; they are left out of the share image.
+  final bool showStarTables;
 
   @override
   Widget build(BuildContext context) {
@@ -236,6 +258,7 @@ class PoruthamSummary extends StatelessWidget {
           ),
         ],
         const SizedBox(height: Space.sm),
+        SectionHeader(l.dasavidhaPorutham),
         for (final item in r.items)
           Padding(
             padding: const EdgeInsets.only(bottom: Space.xs),
@@ -281,6 +304,30 @@ class PoruthamSummary extends StatelessWidget {
               : l.sevvaiUnbalanced,
           style: theme.textTheme.bodyMedium,
         ),
+        if (data.dasa != null) ...[
+          const KolamDivider(),
+          DasaPoruthamSection(data: data),
+        ],
+        if (showStarTables && data.brideStars.isNotEmpty) ...[
+          const KolamDivider(),
+          SectionHeader(l.nakshatraPorutham),
+          Text(
+            l.nakshatraPoruthamNote,
+            style: theme.textTheme.bodySmall?.copyWith(color: colors.textMuted),
+          ),
+          const SizedBox(height: Space.xs),
+          StarTableCard(
+            title: l.starsForBride(n.nakshatras[bride.moon.nakshatra]),
+            matches: data.brideStars,
+            highlight: groom.moon.nakshatra,
+          ),
+          const SizedBox(height: Space.xs),
+          StarTableCard(
+            title: l.starsForGroom(n.nakshatras[groom.moon.nakshatra]),
+            matches: data.groomStars,
+            highlight: bride.moon.nakshatra,
+          ),
+        ],
         const SizedBox(height: Space.md),
         Text(
           '${l.poruthamDisclaimer}\n${l.disclaimer}',
@@ -310,17 +357,13 @@ class _SevvaiRow extends StatelessWidget {
       SevvaiStatus.present => (l.sevvaiPresent, colors.bad),
     };
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Text(name, style: Theme.of(context).textTheme.titleSmall),
-          ),
-          const SizedBox(width: Space.xs),
-          Flexible(
-            flex: 2,
-            child: InfoChip(label: label, color: color),
-          ),
+          Text(name, style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: 2),
+          InfoChip(label: label, color: color),
         ],
       ),
     );
@@ -397,4 +440,197 @@ class _RingPainter extends CustomPainter {
   @override
   bool shouldRepaint(_RingPainter old) =>
       old.fraction != fraction || old.color != color;
+}
+
+/// Dasa-Bhukti Porutham: running periods side by side, sandhi warnings and
+/// upcoming maha dasa changes.
+class DasaPoruthamSection extends StatelessWidget {
+  const DasaPoruthamSection({required this.data, super.key});
+
+  final PoruthamData data;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final n = context.names;
+    final theme = Theme.of(context);
+    final colors = AppColors.of(context);
+    final d = data.dasa!;
+    final lang = context.lang;
+    String date(DateTime t, JathagamChart c) =>
+        formatDateAt(t, c.birth.timeZone, lang);
+    String chain(List<DasaPeriod> r) =>
+        r.take(2).map((p) => n.planet(p.lord)).join(' / ');
+
+    Widget person(
+      String role,
+      JathagamChart c,
+      List<DasaPeriod> running,
+      List<DasaPeriod> upcoming,
+    ) => Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('$role: ${c.birth.name}', style: theme.textTheme.titleSmall),
+          Text(
+            '${l.mahaDasa} / ${l.bhukti}: ${chain(running)}',
+            style: theme.textTheme.bodySmall,
+          ),
+          if (running.length > 1)
+            Text(
+              l.periodRange(date(running[1].start, c), date(running[1].end, c)),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.textMuted,
+              ),
+            ),
+          const SizedBox(height: 4),
+          Text(l.upcomingDasa, style: theme.textTheme.labelMedium),
+          for (final p in upcoming)
+            Text(
+              '${n.planet(p.lord)} — ${date(p.start, c)}',
+              style: theme.textTheme.bodySmall,
+            ),
+          if (upcoming.isEmpty) Text('—', style: theme.textTheme.bodySmall),
+        ],
+      ),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionHeader(l.dasaPorutham, trailing: StatusBadge(d.status)),
+        GlassCard(
+          blur: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  person(
+                    l.chooseBride,
+                    data.brideChart,
+                    d.brideRunning,
+                    d.brideUpcoming,
+                  ),
+                  const SizedBox(width: Space.sm),
+                  person(
+                    l.chooseGroom,
+                    data.groomChart,
+                    d.groomRunning,
+                    d.groomUpcoming,
+                  ),
+                ],
+              ),
+              const SizedBox(height: Space.sm),
+              if (d.sandhis.isEmpty)
+                Text(l.noDasaSandhi, style: theme.textTheme.bodyMedium)
+              else
+                for (final x in d.sandhis)
+                  Text(
+                    l.dasaSandhiWarning(
+                      n.planet(x.brideChange.lord),
+                      date(x.brideChange.start, data.brideChart),
+                      n.planet(x.groomChange.lord),
+                      date(x.groomChange.start, data.groomChart),
+                    ),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: colors.bad,
+                    ),
+                  ),
+              if (d.sameMahaDasa)
+                Text(
+                  l.sameDasaNote(n.planet(d.brideRunning.first.lord)),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: colors.medium,
+                  ),
+                ),
+              const SizedBox(height: Space.xs),
+              Text(
+                l.dasaPoruthamRule,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colors.textMuted,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Uthamam / Madhyamam partner stars for one person.
+class StarTableCard extends StatelessWidget {
+  const StarTableCard({
+    required this.title,
+    required this.matches,
+    required this.highlight,
+    super.key,
+  });
+
+  final String title;
+  final List<StarMatch> matches;
+
+  /// The actual partner's star, highlighted.
+  final int highlight;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final n = context.names;
+    final theme = Theme.of(context);
+    final colors = AppColors.of(context);
+    Widget group(StarGrade g, String label, Color color) {
+      final list = matches.where((m) => m.grade == g).toList();
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '$label (${list.length})',
+            style: theme.textTheme.labelLarge?.copyWith(color: color),
+          ),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final m in list)
+                InfoChip(
+                  label: rasisOfNakshatra(m.nakshatra).length > 1
+                      ? '${n.nakshatras[m.nakshatra]} (${n.rasis[m.rasi]})'
+                      : n.nakshatras[m.nakshatra],
+                  icon: m.nakshatra == highlight ? Icons.favorite : null,
+                  color: color,
+                ),
+            ],
+          ),
+          const SizedBox(height: Space.xs),
+        ],
+      );
+    }
+
+    return GlassCard(
+      blur: false,
+      padding: EdgeInsets.zero,
+      child: Theme(
+        data: theme.copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          title: Text(title, style: theme.textTheme.titleSmall),
+          childrenPadding: const EdgeInsets.fromLTRB(
+            Space.md,
+            0,
+            Space.md,
+            Space.sm,
+          ),
+          expandedCrossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            group(StarGrade.uthamam, l.good, colors.good),
+            group(StarGrade.madhyamam, l.medium, colors.medium),
+            group(StarGrade.adhamam, l.bad, colors.bad),
+          ],
+        ),
+      ),
+    );
+  }
 }

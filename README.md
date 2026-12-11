@@ -10,6 +10,27 @@ device. Tamil (default) and English.
 All astronomy uses the **Swiss Ephemeris** (`sweph` package) with bundled
 ephemeris files `sepl_18.se1`, `semo_18.se1`, `seas_18.se1` (1800–2399 CE).
 
+### More features
+
+* **Without saving:** "Quick Jathagam" on Home, "View without saving" in the
+  profile form, and "Enter details (don't save)" for either partner in
+  Porutham. Nothing is stored unless the user taps Save.
+* **Full page view** of a Jathagam (birth details, Panchangam at birth,
+  both charts, planets, bhavas, dasa, yogams, palan).
+* **Porutham:** Dasavidha (the 10 poruthams), Nakshatra Porutham (all 27
+  partner stars graded from those rules — derived, may differ slightly from
+  printed almanac tables) and Dasa-Bhukti Porutham (default rules: maha dasa
+  changes of both within 12 months = dasa sandhi; same running maha dasa =
+  medium; `lib/core/astro/porutham_extra.dart`).
+* **KP Prasannam:** horary number 1–249 (249 KP subs), KP ayanamsa, Placidus
+  cusps, star/sub lords, four-level significators, ruling planets and the
+  main-cusp sub-lord indication (`lib/core/astro/kp.dart`).
+* **Prasannam:** chart of the moment (Udayam), Arudam chosen by the querent,
+  Panchangam and hora of the moment (`lib/core/astro/prasna.dart`).
+  Interpretive Prasna Marga / Ashtamangala rules are not implemented.
+* **Jamakol Prasannam is not implemented** — it needs an authoritative
+  reference for the Jama-graha rotation and Kavippu rules.
+
 ---
 
 ## Requirements
@@ -232,6 +253,10 @@ Other bundled material:
 * All text, icons and artwork are original to this project.
 
 ## Needs a human
+
+* Expert review of the Dasa-Bhukti Porutham rules, the Nakshatra Porutham
+  grading and the KP question → house tables.
+* A reference (book or example charts) for Jamakol Prasannam.
 
 * Tamil content review (`reviewed: false` everywhere), including the
   Vasiyam table in `lib/core/astro/porutham.dart` and the Tamil city names.

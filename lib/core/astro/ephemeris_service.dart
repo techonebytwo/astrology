@@ -61,6 +61,14 @@ abstract interface class Ephemeris {
     Ayanamsa ayanamsa,
   );
 
+  /// Sidereal Placidus cusps (houses 1..12) — used by KP.
+  List<double> placidusCusps(
+    double jdUt,
+    double latitude,
+    double longitude,
+    Ayanamsa ayanamsa,
+  );
+
   /// Next sunrise (or sunset when [rise] is false) after [jdUt], or null for
   /// polar day / night.
   double? sunEvent(
@@ -207,6 +215,24 @@ class SwissEphemeris implements Ephemeris {
       Hsys.O,
     );
     // cusps[0] is unused by Swiss Ephemeris; houses are 1..12.
+    return [for (var i = 1; i <= 12; i++) norm360(h.cusps[i])];
+  }
+
+  @override
+  List<double> placidusCusps(
+    double jdUt,
+    double latitude,
+    double longitude,
+    Ayanamsa ayanamsa,
+  ) {
+    _setMode(ayanamsa);
+    final h = Sweph.swe_houses_ex(
+      jdUt,
+      SwephFlag.SEFLG_SIDEREAL,
+      latitude,
+      longitude,
+      Hsys.P,
+    );
     return [for (var i = 1; i <= 12; i++) norm360(h.cusps[i])];
   }
 

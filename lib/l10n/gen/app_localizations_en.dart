@@ -789,4 +789,241 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tapToZoom => 'Pinch to zoom · tap a house for details';
+
+  @override
+  String get fullView => 'Full page view';
+
+  @override
+  String get viewWithoutSaving => 'View without saving';
+
+  @override
+  String get viewJathagam => 'View Jathagam';
+
+  @override
+  String get quickJathagam => 'Quick Jathagam';
+
+  @override
+  String get useTheseDetails => 'Use these details';
+
+  @override
+  String get enterWithoutSaving => 'Enter details (don\'t save)';
+
+  @override
+  String get enterWithoutSavingBody =>
+      'Used only for this match; nothing is stored.';
+
+  @override
+  String get dasavidhaPorutham => 'Dasavidha Porutham (10 poruthams)';
+
+  @override
+  String get nakshatraPorutham => 'Nakshatra Porutham';
+
+  @override
+  String get nakshatraPoruthamNote =>
+      'Partner stars graded from the ten poruthams: Rajju and Vedhai must match; 7+ is Good, 5+ is Medium. Printed almanac tables can differ slightly.';
+
+  @override
+  String starsForBride(String star) {
+    return 'Groom stars for the bride ($star)';
+  }
+
+  @override
+  String starsForGroom(String star) {
+    return 'Bride stars for the groom ($star)';
+  }
+
+  @override
+  String get dasaPorutham => 'Dasa-Bhukti Porutham';
+
+  @override
+  String get upcomingDasa => 'Upcoming maha dasas (15 years)';
+
+  @override
+  String get noDasaSandhi =>
+      'No dasa sandhi: their maha dasa changes are more than a year apart.';
+
+  @override
+  String dasaSandhiWarning(
+    String brideLord,
+    String brideDate,
+    String groomLord,
+    String groomDate,
+  ) {
+    return 'Dasa sandhi: bride\'s $brideLord dasa begins $brideDate and groom\'s $groomLord dasa begins $groomDate — within a year of each other.';
+  }
+
+  @override
+  String sameDasaNote(String lord) {
+    return 'Both are running $lord maha dasa now.';
+  }
+
+  @override
+  String get dasaPoruthamRule =>
+      'Rule used: maha dasa changes of both within 12 months (dasa sandhi) are avoided; both running the same maha dasa is treated as medium. Traditions differ — awaiting expert review.';
+
+  @override
+  String get birthDetails => 'Birth details';
+
+  @override
+  String get birthPanchangam => 'Panchangam at birth';
+
+  @override
+  String get dasaBalanceShort => 'Dasa balance (y/m/d)';
+
+  @override
+  String get weekday => 'Weekday';
+
+  @override
+  String get tamilDateLabel => 'Tamil date';
+
+  @override
+  String get hora => 'Hora';
+
+  @override
+  String get prasannam => 'Prasannam';
+
+  @override
+  String get kpPrasannam => 'KP Prasannam';
+
+  @override
+  String get prasnaTime => 'Time of question';
+
+  @override
+  String get prasnaPlace => 'Place';
+
+  @override
+  String get now => 'Now';
+
+  @override
+  String get chooseArudha => 'Choose the Arudam';
+
+  @override
+  String get arudhaHelp =>
+      'Ask the person to pick one rasi (or use the rasi you follow for Arudam).';
+
+  @override
+  String get castPrasna => 'Cast prasna';
+
+  @override
+  String get prasnaScopeNote =>
+      'Shows the chart of the moment (Udayam), Arudam and Panchangam. Prasna Marga, Ashtamangala and Jamakol interpretations are not included.';
+
+  @override
+  String get udayam => 'Udayam (rising)';
+
+  @override
+  String get arudam => 'Arudam';
+
+  @override
+  String get udayamFromArudam => 'Udayam from Arudam';
+
+  @override
+  String get housesFromArudam => 'Planets counted from Arudam';
+
+  @override
+  String get kpNumber => 'Number (1–249)';
+
+  @override
+  String get kpNumberHelp =>
+      'Ask the person to say a number between 1 and 249.';
+
+  @override
+  String get kpNumberInvalid => 'Enter a number from 1 to 249';
+
+  @override
+  String get kpQuestion => 'Question';
+
+  @override
+  String get kpqMarriage => 'Marriage';
+
+  @override
+  String get kpqJob => 'Job / career';
+
+  @override
+  String get kpqHealth => 'Recovery from illness';
+
+  @override
+  String get kpqProperty => 'Property / house';
+
+  @override
+  String get kpqChild => 'Child birth';
+
+  @override
+  String get kpqTravel => 'Foreign travel';
+
+  @override
+  String get kpqLitigation => 'Court case';
+
+  @override
+  String get kpqEducation => 'Education / exam';
+
+  @override
+  String get kpScopeNote =>
+      'KP horary with KP ayanamsa and Placidus cusps. The result applies the main-cusp sub-lord rule and is indicative only.';
+
+  @override
+  String get kpVerdict => 'Indication';
+
+  @override
+  String kpVerdictDetail(
+    int cusp,
+    String subLord,
+    String starLord,
+    String houses,
+  ) {
+    return 'Cusp $cusp sub lord is $subLord; its star lord $starLord signifies houses $houses.';
+  }
+
+  @override
+  String kpHouses(String fav, String adv) {
+    return 'Favourable houses: $fav · Adverse: $adv';
+  }
+
+  @override
+  String kpHits(String fav, String adv) {
+    return 'Signified favourable: $fav · adverse: $adv';
+  }
+
+  @override
+  String get kpRulingPlanets => 'Ruling planets';
+
+  @override
+  String get kpDayLord => 'Day lord';
+
+  @override
+  String get kpMoonStar => 'Moon star lord';
+
+  @override
+  String get kpMoonSign => 'Moon sign lord';
+
+  @override
+  String get kpLagnaStar => 'Lagna star lord';
+
+  @override
+  String get kpLagnaSign => 'Lagna sign lord';
+
+  @override
+  String get kpCusps => 'Cusps';
+
+  @override
+  String get kpSign => 'Sign lord';
+
+  @override
+  String get kpStar => 'Star lord';
+
+  @override
+  String get kpSub => 'Sub lord';
+
+  @override
+  String get kpHouse => 'House';
+
+  @override
+  String get kpSignificators => 'House significators';
+
+  @override
+  String get kpSignificatorsNote =>
+      'A: planets in the star of occupants · B: occupants · C: planets in the star of the house lord · D: house lord.';
+
+  @override
+  String get tools => 'Prasannam tools';
 }

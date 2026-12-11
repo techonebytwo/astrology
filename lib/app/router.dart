@@ -1,12 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:jathagam/core/astro/models/birth_data.dart';
 import 'package:jathagam/core/design/tokens.dart';
 import 'package:jathagam/core/providers.dart';
 import 'package:jathagam/features/home/home_screen.dart';
 import 'package:jathagam/features/home/profiles_screen.dart';
+import 'package:jathagam/features/jathagam/full_report_screen.dart';
 import 'package:jathagam/features/jathagam/jathagam_screen.dart';
 import 'package:jathagam/features/onboarding/onboarding_screen.dart';
 import 'package:jathagam/features/porutham/porutham_screen.dart';
+import 'package:jathagam/features/prasna/kp_screen.dart';
+import 'package:jathagam/features/prasna/prasna_screen.dart';
 import 'package:jathagam/features/profile_form/profile_form_screen.dart';
 import 'package:jathagam/features/settings/about_screen.dart';
 import 'package:jathagam/features/settings/logs_screen.dart';
@@ -22,6 +26,10 @@ abstract final class Routes {
   static const newProfile = '/profile/new';
   static String editProfile(int id) => '/profile/$id/edit';
   static String jathagam(int id) => '/jathagam/$id';
+  static const viewJathagam = '/jathagam/view';
+  static const fullReport = '/jathagam/full';
+  static const prasna = '/prasna';
+  static const kp = '/kp';
   static const porutham = '/porutham';
   static const settings = '/settings';
   static const about = '/settings/about';
@@ -79,6 +87,8 @@ GoRouter buildRouter(WidgetRef ref) => GoRouter(
         s,
         ProfileFormScreen(
           returnSelection: s.uri.queryParameters['pick'] == '1',
+          returnUnsaved: s.uri.queryParameters['pick'] == 'temp',
+          viewOnly: s.uri.queryParameters['mode'] == 'view',
         ),
       ),
     ),
@@ -89,6 +99,23 @@ GoRouter buildRouter(WidgetRef ref) => GoRouter(
         ProfileFormScreen(profileId: int.tryParse(s.pathParameters['id']!)),
       ),
     ),
+    GoRoute(
+      path: Routes.viewJathagam,
+      redirect: (c, s) => s.extra is BirthData ? null : Routes.home,
+      pageBuilder: (c, s) =>
+          _page(s, JathagamViewScreen(birth: s.extra! as BirthData)),
+    ),
+    GoRoute(
+      path: Routes.fullReport,
+      redirect: (c, s) => s.extra is BirthData ? null : Routes.home,
+      pageBuilder: (c, s) =>
+          _page(s, FullReportScreen(birth: s.extra! as BirthData)),
+    ),
+    GoRoute(
+      path: Routes.prasna,
+      pageBuilder: (c, s) => _page(s, const PrasnaScreen()),
+    ),
+    GoRoute(path: Routes.kp, pageBuilder: (c, s) => _page(s, const KpScreen())),
     GoRoute(
       path: '/jathagam/:id',
       pageBuilder: (c, s) => _page(

@@ -795,4 +795,241 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get tapToZoom =>
       'பெரிதாக்க இரு விரல்களால் விரிக்கவும் · விவரங்களுக்கு கட்டத்தைத் தட்டவும்';
+
+  @override
+  String get fullView => 'முழுப் பக்கக் காட்சி';
+
+  @override
+  String get viewWithoutSaving => 'சேமிக்காமல் பார்';
+
+  @override
+  String get viewJathagam => 'ஜாதகம் பார்';
+
+  @override
+  String get quickJathagam => 'உடனடி ஜாதகம்';
+
+  @override
+  String get useTheseDetails => 'இந்த விவரங்களைப் பயன்படுத்து';
+
+  @override
+  String get enterWithoutSaving => 'விவரங்களை உள்ளிடு (சேமிக்க வேண்டாம்)';
+
+  @override
+  String get enterWithoutSavingBody =>
+      'இந்தப் பொருத்தத்திற்கு மட்டும்; எதுவும் சேமிக்கப்படாது.';
+
+  @override
+  String get dasavidhaPorutham => 'தசவிதப் பொருத்தம் (10 பொருத்தங்கள்)';
+
+  @override
+  String get nakshatraPorutham => 'நட்சத்திரப் பொருத்தம்';
+
+  @override
+  String get nakshatraPoruthamNote =>
+      'பத்துப் பொருத்தங்களின் அடிப்படையில் தரப்படுத்தப்பட்டது: இரஜ்ஜு, வேதை பொருந்த வேண்டும்; 7+ உத்தமம், 5+ மத்திமம். பஞ்சாங்க அட்டவணைகள் சிறிது வேறுபடலாம்.';
+
+  @override
+  String starsForBride(String star) {
+    return 'மணமகளுக்கு ($star) ஏற்ற மணமகன் நட்சத்திரங்கள்';
+  }
+
+  @override
+  String starsForGroom(String star) {
+    return 'மணமகனுக்கு ($star) ஏற்ற மணமகள் நட்சத்திரங்கள்';
+  }
+
+  @override
+  String get dasaPorutham => 'தசா புக்திப் பொருத்தம்';
+
+  @override
+  String get upcomingDasa => 'வரவிருக்கும் மகா தசைகள் (15 ஆண்டுகள்)';
+
+  @override
+  String get noDasaSandhi =>
+      'தசா சந்தி இல்லை: இருவரின் மகா தசை மாற்றங்களுக்கிடையே ஓராண்டுக்கு மேல் இடைவெளி உள்ளது.';
+
+  @override
+  String dasaSandhiWarning(
+    String brideLord,
+    String brideDate,
+    String groomLord,
+    String groomDate,
+  ) {
+    return 'தசா சந்தி: மணமகளுக்கு $brideLord தசை $brideDate அன்றும், மணமகனுக்கு $groomLord தசை $groomDate அன்றும் தொடங்குகிறது — ஓராண்டுக்குள்.';
+  }
+
+  @override
+  String sameDasaNote(String lord) {
+    return 'இருவருக்கும் தற்போது $lord மகா தசை நடக்கிறது.';
+  }
+
+  @override
+  String get dasaPoruthamRule =>
+      'பயன்படுத்திய விதி: இருவரின் மகா தசை மாற்றங்கள் 12 மாதங்களுக்குள் வருவது (தசா சந்தி) தவிர்க்கப்படுகிறது; இருவருக்கும் ஒரே மகா தசை நடப்பது மத்திமம். மரபுகள் வேறுபடும் — நிபுணர் சரிபார்ப்புக்குக் காத்திருக்கிறது.';
+
+  @override
+  String get birthDetails => 'பிறப்பு விவரங்கள்';
+
+  @override
+  String get birthPanchangam => 'பிறந்த நேரப் பஞ்சாங்கம்';
+
+  @override
+  String get dasaBalanceShort => 'தசா இருப்பு (வ/மா/நா)';
+
+  @override
+  String get weekday => 'கிழமை';
+
+  @override
+  String get tamilDateLabel => 'தமிழ்த் தேதி';
+
+  @override
+  String get hora => 'ஓரை';
+
+  @override
+  String get prasannam => 'பிரசன்னம்';
+
+  @override
+  String get kpPrasannam => 'கே.பி. பிரசன்னம்';
+
+  @override
+  String get prasnaTime => 'கேள்வி நேரம்';
+
+  @override
+  String get prasnaPlace => 'இடம்';
+
+  @override
+  String get now => 'இப்போது';
+
+  @override
+  String get chooseArudha => 'ஆரூடத்தைத் தேர்ந்தெடு';
+
+  @override
+  String get arudhaHelp =>
+      'கேட்பவரை ஒரு இராசியைத் தொடச் சொல்லுங்கள் (அல்லது நீங்கள் பின்பற்றும் ஆரூட இராசியைத் தேர்ந்தெடுங்கள்).';
+
+  @override
+  String get castPrasna => 'பிரசன்னம் பார்';
+
+  @override
+  String get prasnaScopeNote =>
+      'கேள்வி நேரக் கட்டம் (உதயம்), ஆரூடம், பஞ்சாங்கம் ஆகியவை மட்டும். பிரசன்ன மார்க்கம், அஷ்டமங்கலம், ஜாமக்கோள் பலன்கள் சேர்க்கப்படவில்லை.';
+
+  @override
+  String get udayam => 'உதயம்';
+
+  @override
+  String get arudam => 'ஆரூடம்';
+
+  @override
+  String get udayamFromArudam => 'ஆரூடத்திலிருந்து உதயம்';
+
+  @override
+  String get housesFromArudam => 'ஆரூடத்திலிருந்து கிரக நிலைகள்';
+
+  @override
+  String get kpNumber => 'எண் (1–249)';
+
+  @override
+  String get kpNumberHelp =>
+      'கேட்பவரை 1 முதல் 249 வரை ஓர் எண்ணைச் சொல்லச் சொல்லுங்கள்.';
+
+  @override
+  String get kpNumberInvalid => '1 முதல் 249 வரையிலான எண்ணை உள்ளிடுங்கள்';
+
+  @override
+  String get kpQuestion => 'கேள்வி';
+
+  @override
+  String get kpqMarriage => 'திருமணம்';
+
+  @override
+  String get kpqJob => 'வேலை / தொழில்';
+
+  @override
+  String get kpqHealth => 'நோயிலிருந்து குணம்';
+
+  @override
+  String get kpqProperty => 'சொத்து / வீடு';
+
+  @override
+  String get kpqChild => 'குழந்தைப் பேறு';
+
+  @override
+  String get kpqTravel => 'வெளிநாட்டுப் பயணம்';
+
+  @override
+  String get kpqLitigation => 'வழக்கு';
+
+  @override
+  String get kpqEducation => 'கல்வி / தேர்வு';
+
+  @override
+  String get kpScopeNote =>
+      'கே.பி. அயனாம்சம், பிளாசிடஸ் பாவங்களுடன் கே.பி. பிரசன்னம். முடிவு முதன்மை பாவ உப-அதிபதி விதியின்படி; வழிகாட்டுதல் மட்டுமே.';
+
+  @override
+  String get kpVerdict => 'குறிப்பு';
+
+  @override
+  String kpVerdictDetail(
+    int cusp,
+    String subLord,
+    String starLord,
+    String houses,
+  ) {
+    return '$cusp-ஆம் பாவ உப-அதிபதி $subLord; அதன் நட்சத்திர அதிபதி $starLord குறிக்கும் பாவங்கள்: $houses.';
+  }
+
+  @override
+  String kpHouses(String fav, String adv) {
+    return 'சாதக பாவங்கள்: $fav · பாதக பாவங்கள்: $adv';
+  }
+
+  @override
+  String kpHits(String fav, String adv) {
+    return 'குறிக்கப்படும் சாதகம்: $fav · பாதகம்: $adv';
+  }
+
+  @override
+  String get kpRulingPlanets => 'ஆளும் கிரகங்கள்';
+
+  @override
+  String get kpDayLord => 'கிழமை அதிபதி';
+
+  @override
+  String get kpMoonStar => 'சந்திரன் நட்சத்திர அதிபதி';
+
+  @override
+  String get kpMoonSign => 'சந்திரன் இராசி அதிபதி';
+
+  @override
+  String get kpLagnaStar => 'லக்ன நட்சத்திர அதிபதி';
+
+  @override
+  String get kpLagnaSign => 'லக்ன இராசி அதிபதி';
+
+  @override
+  String get kpCusps => 'பாவ ஆரம்பங்கள்';
+
+  @override
+  String get kpSign => 'இராசி அ.';
+
+  @override
+  String get kpStar => 'நட். அ.';
+
+  @override
+  String get kpSub => 'உப அ.';
+
+  @override
+  String get kpHouse => 'பாவம்';
+
+  @override
+  String get kpSignificators => 'பாவக் குறிகாட்டிகள்';
+
+  @override
+  String get kpSignificatorsNote =>
+      'A: பாவத்தில் உள்ள கிரகங்களின் நட்சத்திரத்தில் உள்ளவை · B: பாவத்தில் உள்ளவை · C: பாவாதிபதியின் நட்சத்திரத்தில் உள்ளவை · D: பாவாதிபதி.';
+
+  @override
+  String get tools => 'பிரசன்னக் கருவிகள்';
 }
